@@ -67,7 +67,7 @@ public static partial class ArenaBuilder
         sr.sprite = first;
         sr.sortingOrder = baseOrder;
         boss.AddComponent<Animator>().runtimeAnimatorController = controller;
-        SetupBossBody(boss, new Vector2(1.6f, 2.9f), new Vector2(0f, 1.5f), 320, slider, deathSound, 1f, 4.5f);
+        SetupBossBody(boss, new Vector2(1.6f, 2.9f), new Vector2(0f, 1.5f), 420, slider, deathSound, 1f, 4.5f);
 
         var ai = boss.AddComponent<KnightBoss>();
         ai.SetArenaBounds(-Arena4HalfWidth + 1.5f, Arena4HalfWidth - 1.5f);
@@ -115,7 +115,7 @@ public static partial class ArenaBuilder
         sr.sprite = first;
         sr.sortingOrder = baseOrder;
         boss.AddComponent<Animator>().runtimeAnimatorController = controller;
-        SetupBossBody(boss, new Vector2(4.3f, 2.3f), new Vector2(0f, 1.2f), 600, slider, deathSound, 1.6f, 8f);
+        SetupBossBody(boss, new Vector2(4.3f, 2.3f), new Vector2(0f, 1.2f), 800, slider, deathSound, 1.6f, 8f);
 
         var ai = boss.AddComponent<DragonBoss>();
         ai.SetArenaBounds(-Arena5HalfWidth + 3f, Arena5HalfWidth - 3f);

@@ -15,10 +15,10 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyHealth))]
 public class DragonBoss : MonoBehaviour, IStunnable
 {
-    private enum Attack { None, Breath, Tail, Rain }
+    private enum Attack { None, Breath, Tail, Rain, Bite, Fireballs, Charge }
 
     [Header("Movimiento")]
-    [SerializeField] private float crawlSpeed = 2.4f;
+    [SerializeField] private float crawlSpeed = 3.2f;
     [SerializeField] private float stopDistance = 7f;
     [SerializeField] private float arenaMinX = -20f;
     [SerializeField] private float arenaMaxX = 20f;
@@ -26,34 +26,56 @@ public class DragonBoss : MonoBehaviour, IStunnable
     [SerializeField] private bool spriteFacesLeft = true;
 
     [Header("Ritmo")]
-    [SerializeField] private float timeBetweenAttacks = 1.6f;
+    [SerializeField] private float timeBetweenAttacks = 1.0f;
     [SerializeField] private float firstAttackDelay = 2f;
 
     [Header("Aliento de fuego")]
-    [SerializeField] private float breathTelegraph = 1.1f;
-    [SerializeField] private int breathDamage = 30;
+    [SerializeField] private float breathTelegraph = 0.9f;
+    [SerializeField] private int breathDamage = 35;
     [SerializeField] private Vector2 breathBoxSize = new Vector2(8f, 4.6f);
     [SerializeField] private float breathBoxForward = 8.4f;
-    [SerializeField] private float breathSecondDelay = 0.5f;
+    [SerializeField] private float breathSecondDelay = 0.4f;
 
     [Header("Azote de cola")]
-    [SerializeField] private float tailTelegraph = 0.8f;
-    [SerializeField] private int tailDamage = 30;
+    [SerializeField] private float tailTelegraph = 0.6f;
+    [SerializeField] private int tailDamage = 35;
     [SerializeField] private Vector2 tailBoxSize = new Vector2(17f, 3f);
 
     [Header("Lluvia de meteoros")]
-    [SerializeField] private int rainColumns = 5;
-    [SerializeField] private int phase2RainColumns = 8;
+    [SerializeField] private int rainColumns = 7;
+    [SerializeField] private int phase2RainColumns = 10;
     [SerializeField] private float rainSpacing = 4f;
-    [SerializeField] private float rainWarning = 0.9f;
+    [SerializeField] private float rainWarning = 0.7f;
     [SerializeField] private float rainHeight = 18f;
-    [SerializeField] private float rainFallSpeed = 13f;
-    [SerializeField] private int rainDamage = 15;
+    [SerializeField] private float rainFallSpeed = 16f;
+    [SerializeField] private int rainDamage = 20;
+
+    [Header("Mordisco")]
+    [SerializeField] private float biteTelegraph = 0.4f;
+    [SerializeField] private int biteDamage = 30;
+    [SerializeField] private Vector2 biteBoxSize = new Vector2(6f, 3.6f);
+    [SerializeField] private float biteBoxForward = 4.2f;
+
+    [Header("Bolas de fuego")]
+    [SerializeField] private float fireballTelegraph = 0.6f;
+    [SerializeField] private int fireballCount = 3;
+    [SerializeField] private int phase2FireballCount = 5;
+    [SerializeField] private float fireballSpread = 11f;
+    [SerializeField] private float fireballSpeed = 13f;
+    [SerializeField] private int fireballDamage = 18;
+    [SerializeField] private Vector2 mouthOffset = new Vector2(5.5f, 3.4f);
+
+    [Header("Embestida")]
+    [SerializeField] private float chargeTelegraph = 0.8f;
+    [SerializeField] private float chargeSpeed = 21f;
+    [SerializeField] private float chargeMaxDistance = 24f;
+    [SerializeField] private int chargeDamage = 35;
+    [SerializeField] private Vector2 chargeBoxSize = new Vector2(6.5f, 3.6f);
 
     [Header("Fase 2 (al 50 % de vida)")]
     [SerializeField] private float phase2HealthFraction = 0.5f;
-    [SerializeField] private float phase2SpeedMultiplier = 1.3f;
-    [SerializeField] private float phase2CooldownMultiplier = 0.7f;
+    [SerializeField] private float phase2SpeedMultiplier = 1.4f;
+    [SerializeField] private float phase2CooldownMultiplier = 0.55f;
     [SerializeField] private float roarDuration = 1.2f;
     [SerializeField] private float roarShockwaveRadius = 14f;
     [SerializeField] private float roarPushSpeed = 14f;
@@ -144,8 +166,29 @@ public class DragonBoss : MonoBehaviour, IStunnable
         {
             float r = Random.value;
             Attack pick;
-            if (distance <= 9f) pick = r < 0.4f ? Attack.Tail : (r < 0.75f ? Attack.Breath : Attack.Rain);
-            else pick = r < 0.45f ? Attack.Breath : Attack.Rain;
+            if (distance <= 6f)
+            {
+                if (r < 0.35f) pick = Attack.Bite;
+                else if (r < 0.6f) pick = Attack.Tail;
+                else if (r < 0.75f) pick = Attack.Breath;
+                else if (r < 0.88f) pick = Attack.Charge;
+                else pick = Attack.Rain;
+            }
+            else if (distance <= 12f)
+            {
+                if (r < 0.2f) pick = Attack.Tail;
+                else if (r < 0.4f) pick = Attack.Breath;
+                else if (r < 0.6f) pick = Attack.Fireballs;
+                else if (r < 0.8f) pick = Attack.Charge;
+                else pick = Attack.Rain;
+            }
+            else
+            {
+                if (r < 0.3f) pick = Attack.Fireballs;
+                else if (r < 0.55f) pick = Attack.Charge;
+                else if (r < 0.8f) pick = Attack.Breath;
+                else pick = Attack.Rain;
+            }
             if (pick != lastAttack) return pick;
         }
         return lastAttack == Attack.Breath ? Attack.Rain : Attack.Breath;
@@ -161,6 +204,9 @@ public class DragonBoss : MonoBehaviour, IStunnable
             case Attack.Breath: yield return BreathRoutine(); break;
             case Attack.Tail: yield return TailRoutine(); break;
             case Attack.Rain: yield return RainRoutine(); break;
+            case Attack.Bite: yield return BiteRoutine(); break;
+            case Attack.Fireballs: yield return FireballsRoutine(); break;
+            case Attack.Charge: yield return ChargeRoutine(); break;
         }
 
         if (animator != null) animator.speed = 1f;
@@ -249,6 +295,85 @@ public class DragonBoss : MonoBehaviour, IStunnable
         ShowArenaMessage("");
         yield return new WaitForSeconds(1.0f);
         ClearMarkers();
+    }
+
+    // 4. Mordisco: ataque rápido a corta distancia (se puede parar con un parry)
+    private IEnumerator BiteRoutine()
+    {
+        FaceTarget();
+        Vector2 center = BoxAhead(biteBoxForward, biteBoxSize);
+        SpawnMarker(center.x, biteBoxSize.x);
+        PlaySound(attackSound);
+
+        FreezePose("Breath", 0.3f);
+        yield return Telegraph(biteTelegraph);
+
+        PlayFrom("Breath", 0.3f);
+        yield return new WaitForSeconds(0.12f);
+        DamageBox(center, biteBoxSize, biteDamage);
+        GameFeel.Shake(0.4f, 0.25f);
+        PlaySound(ProceduralFx.GetImpactClip());
+        yield return new WaitForSeconds(0.5f);
+    }
+
+    // 5. Bolas de fuego: abanico de proyectiles desde la boca (se pueden devolver con un parry)
+    private IEnumerator FireballsRoutine()
+    {
+        if (fireballPrefab == null) yield break;
+
+        FaceTarget();
+        PlaySound(attackSound);
+        FreezePose("Breath", 0.3f);
+        yield return Telegraph(fireballTelegraph);
+
+        PlayFrom("Breath", 0.3f);
+        yield return new WaitForSeconds(0.2f);
+
+        int count = phase2 ? phase2FireballCount : fireballCount;
+        Vector2 origin = (Vector2)transform.position + new Vector2(mouthOffset.x * Forward, mouthOffset.y);
+        Vector2 target = (Vector2)player.position + new Vector2(0f, 0.8f);
+        float baseAngle = Mathf.Atan2(target.y - origin.y, target.x - origin.x) * Mathf.Rad2Deg;
+        for (int i = 0; i < count; i++)
+        {
+            float offset = count > 1 ? Mathf.Lerp(-fireballSpread, fireballSpread, i / (float)(count - 1)) : 0f;
+            float a = (baseAngle + offset) * Mathf.Deg2Rad;
+            BossProjectile p = Instantiate(fireballPrefab, origin, Quaternion.identity);
+            p.Launch(new Vector2(Mathf.Cos(a), Mathf.Sin(a)), fireballSpeed, fireballDamage);
+        }
+        GameFeel.Shake(0.25f, 0.3f);
+        yield return new WaitForSeconds(0.9f);
+    }
+
+    // 6. Embestida: avisa y cruza la arena hacia el jugador
+    private IEnumerator ChargeRoutine()
+    {
+        FaceTarget();
+        float dir = Forward;
+        float startX = transform.position.x;
+        float length = Mathf.Min(chargeMaxDistance, Mathf.Abs((dir > 0f ? arenaMaxX : arenaMinX) - startX));
+        SpawnMarker(startX + dir * length * 0.5f, Mathf.Max(3f, length + chargeBoxSize.x * 0.5f));
+        PlaySound(attackSound);
+        ShowArenaMessage("¡EMBESTIDA!");
+
+        FreezePose("Tail", 0.4f);
+        yield return Telegraph(chargeTelegraph);
+
+        PlayAnim("Idle");
+        bool hit = false;
+        float travelled = 0f;
+        while (travelled < length)
+        {
+            float step = Mathf.Min(chargeSpeed * Time.deltaTime, length - travelled);
+            travelled += step;
+            MoveX(dir * step);
+            if (!hit) hit = DamageBox(new Vector2(transform.position.x + dir * 2.5f, groundY + chargeBoxSize.y * 0.5f), chargeBoxSize, chargeDamage);
+            GameFeel.Shake(0.15f, 0.1f);
+            yield return null;
+        }
+        ShowArenaMessage("");
+        PlaySound(ProceduralFx.GetImpactClip());
+        GameFeel.Shake(0.5f, 0.3f);
+        yield return new WaitForSeconds(0.7f);
     }
 
     // ---------------- Fase 2 ----------------

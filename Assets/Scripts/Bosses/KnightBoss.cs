@@ -17,10 +17,10 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyHealth))]
 public class KnightBoss : MonoBehaviour, IStunnable
 {
-    private enum Attack { None, Slash, Thrust, Leap, Daggers, Combo }
+    private enum Attack { None, Slash, Thrust, Leap, Daggers, Combo, WaveSlash, Whirl, DaggerRain }
 
     [Header("Movimiento")]
-    [SerializeField] private float runSpeed = 6.5f;
+    [SerializeField] private float runSpeed = 8f;
     [SerializeField] private float stopDistance = 2.6f;
     [SerializeField] private float arenaMinX = -18f;
     [SerializeField] private float arenaMaxX = 18f;
@@ -28,48 +28,66 @@ public class KnightBoss : MonoBehaviour, IStunnable
     [SerializeField] private bool spriteFacesLeft = false;
 
     [Header("Ritmo")]
-    [SerializeField] private float timeBetweenAttacks = 0.9f;
+    [SerializeField] private float timeBetweenAttacks = 0.6f;
     [SerializeField] private float firstAttackDelay = 1.5f;
 
     [Header("Tajo")]
-    [SerializeField] private float slashTelegraph = 0.5f;
-    [SerializeField] private int slashDamage = 25;
+    [SerializeField] private float slashTelegraph = 0.38f;
+    [SerializeField] private int slashDamage = 30;
     [SerializeField] private Vector2 slashBoxSize = new Vector2(4.2f, 3.4f);
     [SerializeField] private float slashBoxForward = 2.6f;
 
     [Header("Estocada")]
-    [SerializeField] private float thrustTelegraph = 0.55f;
+    [SerializeField] private float thrustTelegraph = 0.42f;
     [SerializeField] private float thrustDistance = 8f;
     [SerializeField] private float thrustDuration = 0.28f;
-    [SerializeField] private int thrustDamage = 30;
+    [SerializeField] private int thrustDamage = 35;
     [SerializeField] private Vector2 thrustBoxSize = new Vector2(3.4f, 3f);
 
     [Header("Salto con tajo")]
-    [SerializeField] private float leapTelegraph = 0.55f;
+    [SerializeField] private float leapTelegraph = 0.45f;
     [SerializeField] private float leapDuration = 0.75f;
     [SerializeField] private float leapHeight = 5.5f;
-    [SerializeField] private int leapDamage = 30;
+    [SerializeField] private int leapDamage = 35;
     [SerializeField] private Vector2 landingBoxSize = new Vector2(5f, 3.4f);
 
     [Header("Dagas")]
-    [SerializeField] private float daggerTelegraph = 0.5f;
-    [SerializeField] private int daggerCount = 3;
+    [SerializeField] private float daggerTelegraph = 0.4f;
+    [SerializeField] private int daggerCount = 5;
     [SerializeField] private float daggerSpreadDegrees = 14f;
-    [SerializeField] private float daggerSpeed = 12f;
-    [SerializeField] private int daggerDamage = 12;
+    [SerializeField] private float daggerSpeed = 15f;
+    [SerializeField] private int daggerDamage = 15;
     [SerializeField] private Vector2 daggerOrigin = new Vector2(1.2f, 2.4f);
 
     [Header("Combo (fase 2)")]
-    [SerializeField] private float comboTelegraph = 0.45f;
-    [SerializeField] private int comboHits = 3;
-    [SerializeField] private float comboGap = 0.4f;
-    [SerializeField] private int comboDamage = 15;
+    [SerializeField] private float comboTelegraph = 0.35f;
+    [SerializeField] private int comboHits = 4;
+    [SerializeField] private float comboGap = 0.32f;
+    [SerializeField] private int comboDamage = 18;
     [SerializeField] private float comboStep = 2.2f;
+
+    [Header("Tajo de onda")]
+    [SerializeField] private float waveTelegraph = 0.45f;
+    [SerializeField] private float waveSpeed = 13f;
+    [SerializeField] private int waveDamage = 22;
+
+    [Header("Torbellino")]
+    [SerializeField] private float whirlTelegraph = 0.55f;
+    [SerializeField] private int whirlDamage = 28;
+    [SerializeField] private Vector2 whirlBoxSize = new Vector2(8f, 3.6f);
+
+    [Header("Lluvia de dagas")]
+    [SerializeField] private float rainTelegraph = 0.7f;
+    [SerializeField] private int rainDaggers = 5;
+    [SerializeField] private float rainSpacing = 3.2f;
+    [SerializeField] private float rainHeight = 15f;
+    [SerializeField] private float rainSpeed = 17f;
+    [SerializeField] private int rainDamage = 14;
 
     [Header("Fase 2 (al 50 % de vida)")]
     [SerializeField] private float phase2HealthFraction = 0.5f;
-    [SerializeField] private float phase2SpeedMultiplier = 1.3f;
-    [SerializeField] private float phase2CooldownMultiplier = 0.65f;
+    [SerializeField] private float phase2SpeedMultiplier = 1.4f;
+    [SerializeField] private float phase2CooldownMultiplier = 0.5f;
     [SerializeField] private float roarDuration = 1.0f;
     [SerializeField] private float roarPushSpeed = 12f;
     [SerializeField] private float roarShockwaveRadius = 8f;
@@ -169,16 +187,29 @@ public class KnightBoss : MonoBehaviour, IStunnable
             Attack pick;
             if (distance <= 4.5f)
             {
-                if (phase2 && r < 0.3f) pick = Attack.Combo;
-                else pick = r < 0.6f ? Attack.Slash : (r < 0.85f ? Attack.Thrust : Attack.Leap);
+                if (phase2 && r < 0.25f) pick = Attack.Combo;
+                else if (r < 0.40f) pick = Attack.Slash;
+                else if (r < 0.60f) pick = Attack.Whirl;
+                else if (r < 0.75f) pick = Attack.Thrust;
+                else if (r < 0.88f) pick = Attack.Leap;
+                else pick = Attack.DaggerRain;
             }
             else if (distance <= 9f)
             {
-                pick = r < 0.35f ? Attack.Thrust : (r < 0.6f ? Attack.Leap : (r < 0.85f ? Attack.Daggers : (phase2 ? Attack.Combo : Attack.Slash)));
+                if (r < 0.2f) pick = Attack.Thrust;
+                else if (r < 0.4f) pick = Attack.Leap;
+                else if (r < 0.55f) pick = Attack.Daggers;
+                else if (r < 0.75f) pick = Attack.WaveSlash;
+                else if (r < 0.88f) pick = Attack.DaggerRain;
+                else pick = phase2 ? Attack.Combo : Attack.Whirl;
             }
             else
             {
-                pick = r < 0.5f ? Attack.Daggers : (r < 0.8f ? Attack.Leap : Attack.Thrust);
+                if (r < 0.3f) pick = Attack.Daggers;
+                else if (r < 0.55f) pick = Attack.WaveSlash;
+                else if (r < 0.75f) pick = Attack.DaggerRain;
+                else if (r < 0.9f) pick = Attack.Leap;
+                else pick = Attack.Thrust;
             }
             if (pick != lastAttack) return pick;
         }
@@ -197,6 +228,9 @@ public class KnightBoss : MonoBehaviour, IStunnable
             case Attack.Leap: yield return LeapRoutine(); break;
             case Attack.Daggers: yield return DaggersRoutine(); break;
             case Attack.Combo: yield return ComboRoutine(); break;
+            case Attack.WaveSlash: yield return WaveSlashRoutine(); break;
+            case Attack.Whirl: yield return WhirlRoutine(); break;
+            case Attack.DaggerRain: yield return DaggerRainRoutine(); break;
         }
 
         if (animator != null) animator.speed = 1f;
@@ -347,6 +381,80 @@ public class KnightBoss : MonoBehaviour, IStunnable
             yield return new WaitForSeconds(comboGap * 0.2f);
         }
         yield return new WaitForSeconds(0.35f);
+    }
+
+    // 6. Tajo de onda: un corte a ras de suelo que cruza la arena (se salta)
+    private IEnumerator WaveSlashRoutine()
+    {
+        FaceTarget();
+        FreezePose("Slash", 0.25f);
+        yield return Telegraph(waveTelegraph);
+
+        PlaySound(attackSound);
+        PlayFrom("Slash", 0.25f);
+        yield return new WaitForSeconds(0.1f);
+        float dir = Forward;
+        GroundWave.Spawn(new Vector2(transform.position.x + dir * 1.8f, groundY), dir, waveSpeed, waveDamage,
+                         arenaMinX - 3f, arenaMaxX + 3f, SortingOrder + 1);
+        Impact(0.3f);
+        if (phase2)
+        {
+            // En fase 2 lanza una segunda onda hacia el otro lado
+            GroundWave.Spawn(new Vector2(transform.position.x - dir * 1.8f, groundY), -dir, waveSpeed, waveDamage,
+                             arenaMinX - 3f, arenaMaxX + 3f, SortingOrder + 1);
+        }
+        yield return new WaitForSeconds(0.45f);
+    }
+
+    // 7. Torbellino: gira y corta a ambos lados (hay que saltar o alejarse)
+    private IEnumerator WhirlRoutine()
+    {
+        Vector2 center = new Vector2(transform.position.x, groundY + whirlBoxSize.y * 0.5f);
+        SpawnMarker(center.x, whirlBoxSize.x);
+
+        FreezePose("AirSlash", 0.08f);
+        yield return Telegraph(whirlTelegraph);
+
+        PlaySound(attackSound);
+        PlayFrom("AirSlash", 0.4f);
+        yield return new WaitForSeconds(0.12f);
+        DamageBox(center, whirlBoxSize, whirlDamage);
+        Impact(0.5f);
+        yield return new WaitForSeconds(0.2f);
+        // Un segundo giro rápido
+        FaceTarget();
+        PlayFrom("AirSlash", 0.4f);
+        yield return new WaitForSeconds(0.12f);
+        DamageBox(center, whirlBoxSize, whirlDamage);
+        Impact(0.5f);
+        yield return new WaitForSeconds(0.45f);
+    }
+
+    // 8. Lluvia de dagas: marca el suelo y deja caer dagas desde arriba
+    private IEnumerator DaggerRainRoutine()
+    {
+        if (daggerPrefab == null) yield break;
+
+        FaceTarget();
+        FreezePose("AirSlash", 0.08f);
+        float[] xs = new float[rainDaggers];
+        for (int i = 0; i < rainDaggers; i++)
+        {
+            float x = player.position.x + (i - (rainDaggers - 1) * 0.5f) * rainSpacing + Random.Range(-0.5f, 0.5f);
+            xs[i] = Mathf.Clamp(x, arenaMinX, arenaMaxX);
+            SpawnMarker(xs[i], 1.6f);
+        }
+        yield return Telegraph(rainTelegraph);
+
+        PlaySound(attackSound);
+        PlayFrom("AirSlash", 0.42f);
+        for (int i = 0; i < rainDaggers; i++)
+        {
+            BossProjectile p = Instantiate(daggerPrefab, new Vector2(xs[i], groundY + rainHeight), Quaternion.identity);
+            p.Launch(Vector2.down, rainSpeed, rainDamage);
+            yield return new WaitForSeconds(0.06f);
+        }
+        yield return new WaitForSeconds(0.9f);
     }
 
     // ---------------- Fase 2 ----------------
