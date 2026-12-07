@@ -258,8 +258,19 @@ public class PlayerAttack : MonoBehaviour
                 break;
         }
 
+        // Habilidades: Furia (poca vida) y Contragolpe (tras un parry)
+        bool counter = RunState.Has(SkillType.Contragolpe) && Time.time < PlayerGuard.CounterUntil;
+        if (RunState.Has(SkillType.Furia) && health != null && health.CurrentHealth <= health.MaxHealth * BuildCatalog.FuryHealthFraction)
+            damage = Mathf.RoundToInt(damage * BuildCatalog.FuryMultiplier);
+        if (counter) damage = Mathf.RoundToInt(damage * BuildCatalog.CounterMultiplier);
+
         ShowSlash(kind);
         bool hitSomething = DealDamage(center, radius, damage, kind);
+        if (counter && hitSomething)
+        {
+            PlayerGuard.CounterUntil = 0f;
+            GameFeel.FloatingText(transform.position + new Vector3(0f, 2.6f, 0f), "¡CONTRAGOLPE!", new Color(1f, 0.55f, 0.25f), 1.3f);
+        }
         CombatStats.RegisterSwingResult(hitSomething, kind == AttackKind.Charged);
 
         if (hitSomething)

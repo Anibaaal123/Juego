@@ -85,8 +85,7 @@ public static partial class ArenaBuilder
         // Sin géiseres en los bordes: la arena es solo el combate contra El Guardián
         // BuildEdgeFire(groundTop, baseOrder - 1, baseOrder + 2, bossHealth, flames);
 
-        // Es la última arena: muestra el resumen y la victoria, sin tienda ni puerta
-        SetupBossRushObjects(scene, bossHealth, nextScene: "", offerUpgrades: false, showStartShop: false,
+        SetupBossRushObjects(scene, bossHealth, nextScene: "Arena4_Caballero", offerUpgrades: true, showStartShop: false,
                              bossName: "El Guardián", fastTime: 75f, slowTime: 180f);
 
         EditorSceneManager.MarkSceneDirty(scene);
@@ -114,6 +113,11 @@ public static partial class ArenaBuilder
 
     /// <summary>Acerca las paredes, pone columnas y sombra en los límites, acerca la cámara y reubica al jugador.</summary>
     private static void NarrowArena(float groundTop, int baseOrder)
+    {
+        FrameArena(groundTop, baseOrder, ArenaHalfWidth, 12.5f, 5f, -13f);
+    }
+
+    private static void FrameArena(float groundTop, int baseOrder, float ArenaHalfWidth, float camSize, float camY, float playerX)
     {
         PlaceWalls(ArenaHalfWidth);
 
@@ -145,13 +149,13 @@ public static partial class ArenaBuilder
         Camera cam = Camera.main;
         if (cam != null)
         {
-            cam.orthographicSize = 12.5f;
-            cam.transform.position = new Vector3(0f, 5f, -10f);
+            cam.orthographicSize = camSize;
+            cam.transform.position = new Vector3(0f, camY, -10f);
         }
 
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
-            player.transform.position = new Vector3(-13f, player.transform.position.y, player.transform.position.z);
+            player.transform.position = new Vector3(playerX, player.transform.position.y, player.transform.position.z);
     }
 
     // ---------------- El Guardián ----------------

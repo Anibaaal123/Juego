@@ -2,7 +2,7 @@ using System.Linq;
 
 public enum StatType { Vida, Dano, Dash, Carga }
 
-public enum SkillType { Parry, Combo, OndaEspada, DashDoble, Vampirismo, SegundoAliento }
+public enum SkillType { Parry, Combo, OndaEspada, DashDoble, Vampirismo, SegundoAliento, SaltoDoble, Coraza, Contragolpe, Furia }
 
 /// <summary>
 /// Catálogo de mejoras del personaje: atributos con niveles (baratos) y habilidades (caras, se compran una vez).
@@ -24,6 +24,12 @@ public static class BuildCatalog
     // Valores de las habilidades
     public const int VampirismHeal = 2;
     public const float SecondWindHealthFraction = 0.30f;
+    public const float ArmorCooldown = 12f;
+    public const float ArmorReduction = 0.5f;
+    public const float CounterWindow = 3f;
+    public const float CounterMultiplier = 2f;
+    public const float FuryHealthFraction = 0.4f;
+    public const float FuryMultiplier = 1.35f;
 
     public static readonly StatType[] AllStats = { StatType.Vida, StatType.Dano, StatType.Dash, StatType.Carga };
 
@@ -31,6 +37,7 @@ public static class BuildCatalog
     {
         SkillType.Combo, SkillType.OndaEspada,
         SkillType.DashDoble, SkillType.Vampirismo, SkillType.SegundoAliento,
+        SkillType.SaltoDoble, SkillType.Coraza, SkillType.Contragolpe, SkillType.Furia,
     };
 
     public static string StatName(StatType stat)
@@ -64,6 +71,10 @@ public static class BuildCatalog
             case SkillType.OndaEspada: return "Onda de espada";
             case SkillType.DashDoble: return "Dash doble";
             case SkillType.Vampirismo: return "Vampirismo";
+            case SkillType.SaltoDoble: return "Salto doble";
+            case SkillType.Coraza: return "Coraza";
+            case SkillType.Contragolpe: return "Contragolpe";
+            case SkillType.Furia: return "Furia";
             default: return "Segundo aliento";
         }
     }
@@ -82,6 +93,14 @@ public static class BuildCatalog
                 return "El dash tiene 2 cargas: puedes esquivar dos veces seguidas.";
             case SkillType.Vampirismo:
                 return $"Recuperas {VampirismHeal} HP por cada golpe que acierta.";
+            case SkillType.SaltoDoble:
+                return "Puedes saltar una segunda vez en el aire.";
+            case SkillType.Coraza:
+                return $"El siguiente golpe que recibas se reduce a la mitad. Se recarga cada {ArmorCooldown:0} s.";
+            case SkillType.Contragolpe:
+                return $"Tras un parry exitoso, tu siguiente golpe en {CounterWindow:0} s hace ×{CounterMultiplier:0} de daño.";
+            case SkillType.Furia:
+                return $"Con menos del {FuryHealthFraction * 100f:0}% de vida haces +{(FuryMultiplier - 1f) * 100f:0}% de daño.";
             default:
                 return $"Una vez por partida, al caer a 0 HP revives con el {SecondWindHealthFraction * 100f:0}% de tu vida.";
         }
@@ -93,6 +112,7 @@ public static class BuildCatalog
         {
             case SkillType.Parry:
             case SkillType.SegundoAliento:
+            case SkillType.Furia:
                 return 4;
             default:
                 return 3;

@@ -118,10 +118,14 @@ public class PlayerGuard : MonoBehaviour
         return true;
     }
 
+    /// <summary>Hasta cuándo el siguiente golpe del jugador es un Contragolpe (habilidad).</summary>
+    public static float CounterUntil;
+
     private void Succeed(bool stunBoss)
     {
         if (succeededThisWindow) return;
         succeededThisWindow = true;
+        if (RunState.Has(SkillType.Contragolpe)) CounterUntil = Time.time + BuildCatalog.CounterWindow;
 
         CombatStats.RegisterParry();
         nextReadyTime = Time.time; // un parry exitoso no tiene castigo

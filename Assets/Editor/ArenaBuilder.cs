@@ -62,12 +62,15 @@ public static partial class ArenaBuilder
         ConfigureSingleSprite(GroundFillSpritePath, Vector4.zero, SpriteAlignment.TopCenter);
 
         ConfigureArena3Sprites();
+        ConfigureArena45Sprites();
 
         BuildFireballPrefab(LoadSprites(BeastDir + "/Fireball"));
 
         BuildArena1();
         BuildArena2();
         BuildArena3();
+        BuildArena4();
+        BuildArena5();
 
         // El menú se crea solo si no existe (se regenera con Colossus → Construir Menú Principal)
         if (AssetDatabase.LoadAssetAtPath<SceneAsset>(MenuBuilder.MainMenuScenePath) == null) MenuBuilder.BuildMainMenu();
@@ -75,7 +78,7 @@ public static partial class ArenaBuilder
         UpdateBuildSettings();
         AssetDatabase.SaveAssets();
         EditorSceneManager.OpenScene(MenuBuilder.MainMenuScenePath);
-        Debug.Log("[ArenaBuilder] Boss Rush construido: MainMenu -> Arena1_Demonio -> Arena2_Centinela -> Arena3_Guardian");
+        Debug.Log("[ArenaBuilder] Boss Rush construido: MainMenu -> Arena1_Demonio -> Arena2_Centinela -> Arena3_Guardian -> Arena4_Caballero -> Arena5_Dragon");
     }
 
     /// <summary>Orden de las escenas en el juego: menú (0), Arena 1 (1), Arena 2 (2), Arena 3 (3).</summary>
@@ -87,6 +90,8 @@ public static partial class ArenaBuilder
             new EditorBuildSettingsScene(Arena1ScenePath, true),
             new EditorBuildSettingsScene(Arena2ScenePath, true),
             new EditorBuildSettingsScene(Arena3ScenePath, true),
+            new EditorBuildSettingsScene(Arena4ScenePath, true),
+            new EditorBuildSettingsScene(Arena5ScenePath, true),
         };
     }
 

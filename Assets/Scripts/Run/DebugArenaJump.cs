@@ -2,13 +2,13 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Atajo de pruebas: F1, F2 y F3 saltan directo a la Arena 1, 2 o 3. Al saltar a la 2 o la 3 se
+/// Atajo de pruebas: F1 a F5 saltan directo a la Arena 1 a 5. Al saltar a la 2 o la 3 se
 /// entrega una build de ejemplo (atributos y Combo) para probar como si ya se hubieran vencido
 /// los jefes anteriores. Se crea solo; para quitarlo basta con borrar este archivo.
 /// </summary>
 public class DebugArenaJump : MonoBehaviour
 {
-    private static readonly string[] Arenas = { "Arena1_Demonio", "Arena2_Centinela", "Arena3_Guardian" };
+    private static readonly string[] Arenas = { "Arena1_Demonio", "Arena2_Centinela", "Arena3_Guardian", "Arena4_Caballero", "Arena5_Dragon" };
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Create()

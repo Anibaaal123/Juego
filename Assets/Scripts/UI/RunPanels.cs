@@ -231,8 +231,8 @@ public static class RunPanels
                            new Vector2(440f, 150f), new Vector2(820f, 120f));
         }
 
-        Text ownedText = UiKit.MakeText(root, "Tuyas", "", 30, Muted, UiKit.Center, new Vector2(-300f, -440f),
-                                        new Vector2(1000f, 60f), TextAnchor.MiddleLeft);
+        Text ownedText = UiKit.MakeText(root, "Tuyas", "", 26, Muted, UiKit.Center, new Vector2(-300f, -440f),
+                                        new Vector2(1000f, 110f), TextAnchor.MiddleLeft);
 
         bool done = false;
         Button continueButton = UiKit.MakeButton(root, "Continuar", isStart ? "EMPEZAR" : "CONTINUAR", 44, UiKit.Center,

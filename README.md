@@ -27,7 +27,7 @@ Cada jefe tiene ataques que **avisan antes de golpear**. Aprende su ritmo, esqui
 
 - 🔍 **Jefes que se leen, no que se adivinan.** El demonio marca el suelo en rojo antes de lanzarse o de soltar su lluvia de fuego; el Centinela destella antes de disparar y marca el suelo antes de golpear. Todo ataque se puede anticipar.
 - 🏆 **Tu rendimiento es tu poder.** Cada combate termina con una nota **S, A, B o C**. Una S te da el triple de puntos que una C.
-- 🧬 **Tu build, tu partida.** Gasta los puntos en cuatro atributos y en **cinco habilidades** (combo de tres golpes, onda de espada, dash doble, vampirismo y segundo aliento); . La tienda ofrece **tres habilidades al azar** en cada visita: no hay dos partidas iguales.
+- 🧬 **Tu build, tu partida.** Gasta los puntos en cuatro atributos y en **nueve habilidades** (combo de tres golpes, onda de espada, dash doble, vampirismo, segundo aliento, salto doble, coraza, contragolpe y furia). La tienda ofrece **tres habilidades al azar** en cada visita: no hay dos partidas iguales.
 - 🛡️ **Defensa con riesgo y recompensa.** Cúbrete y recibe solo una parte del daño, o arriésgate a un **parry perfecto**  anula el golpe y aturde al jefe; si era un proyectil, se lo devuelve; 
 - 💥 **Cada golpe se siente.** Congelamiento al impactar, sacudida de cámara, números de daño y retroceso del jefe.
 - 🔥 **Arenas con carácter.** Columnas de fuego en la primera arena y géiseres que escupen llamas hacia el cielo en la segunda 
@@ -80,13 +80,28 @@ Un coloso alado que domina el aire. Elige sus ataques al azar según la distanci
 Un guardián del fuego que no quiere que te acerques. Se mantiene a distancia y dispara bolas de fuego apuntadas y, cada tres ataques, un abanico de tres. Alterna además un **fuego rasante** (bolas por el suelo que hay que saltar) y una **embestida de fuego** que cruza la arena hacia ti. Si te acercas, te castiga con un **golpe de brasas** marcado en el suelo y, si insistes, se transforma en un **pilar de fuego** y reaparece lejos. Mientras tanto, el suelo de su arena se abre en géiseres de fuego.
 
 ### 3. El Guardián — 450 HP · *jugable*
-El jefe final: un ogro enorme en una **arena abierta entre dos columnas de piedra**, sin trampas: solo tú y él. No es rápido, pero cada golpe duele:
+Un ogro enorme en una **arena abierta entre dos columnas de piedra**, sin trampas: solo tú y él. No es rápido, pero cada golpe duele:
 - **Garrotazo:** levanta el garrote, marca el suelo y golpea hacia adelante.
 - **Salto aplastante:** salta sobre ti y, al caer, lanza **ondas por el suelo** hacia ambos lados. Hay que saltarlas.
 - **Golpe devastador:** carga durante 1.5 s con un rugido y te quita **el 50 % de tu vida máxima**. Cubrirte lo baja al 15 %; un parry bien hecho lo anula y lo aturde.
 - **Fase 2 al 50 % de vida:** suelta el garrote, ruge y se enfurece: más rápido, con menos descanso entre ataques, embestidas y dos pares de ondas por salto.
 
-Llegarás a él con todo lo que hayas construido… si llegas.
+### 4. El Caballero Carmesí — 320 HP · *jugable*
+Un duelista veloz que pone a prueba tu parry. Corre hacia ti y cambia de ataque seguido, pero cada uno marca su inicio:
+- **Tajo:** golpe rápido frente a él.
+- **Estocada:** se lanza hacia adelante con la espada.
+- **Salto cortante:** salta sobre ti y corta al caer.
+- **Dagas:** lanza tres dagas en abanico que **se pueden devolver con un parry**.
+- **Fase 2 al 50 % de vida:** ruge y se enfurece: más rápido, con menos descanso y un **combo de tres tajos**.
+
+### 5. El Dragón — 600 HP · *jugable* · jefe final
+Una bestia enorme en una arena amplia de cielo rojizo. Lento, pero cada ataque cubre media arena:
+- **Aliento de fuego:** avisa 1.1 s y quema una zona larga frente a él (en fase 2 lo repite dos veces).
+- **Latigazo de cola:** barre el suelo a lo ancho; hay que saltarlo.
+- **Lluvia de fuego:** columnas marcadas en el suelo y fuego que cae del cielo (más columnas en fase 2).
+- **Fase 2 al 50 % de vida:** ruge, se enrojece y ataca más rápido.
+
+Llegarás a ellos con todo lo que hayas construido… si llegas.
 
 <table>
 <tr>
@@ -120,6 +135,10 @@ Empiezas la partida con 2 puntos (solo alcanzan para atributos). Después de cad
 | 💨 **Dash doble** | 3 | Dos esquivas seguidas |
 | 🩸 **Vampirismo** | 3 | Cada golpe que acierta te cura 2 HP |
 | 🔥 **Segundo aliento** | 4 | Una vez por partida, al caer revives con el 30 % de tu vida |
+| 🦘 **Salto doble** | 3 | Un segundo salto en el aire |
+| 🛡️ **Coraza** | 3 | El siguiente golpe que recibas se reduce a la mitad; se recarga cada 12 s |
+| ⚡ **Contragolpe** | 3 | Tras un parry exitoso, tu siguiente golpe en 3 s hace ×2 de daño |
+| 😡 **Furia** | 4 | Con menos del 40 % de vida haces +35 % de daño |
 
 ---
 
@@ -135,7 +154,7 @@ Empiezas la partida con 2 puntos (solo alcanzan para atributos). Después de cad
 | Cubrirse | Mantener clic derecho |
 | Parry | Clic derecho justo antes de un golpe |
 | Reiniciar partida | R |
-| Saltar de arena (solo pruebas) | F1 / F2 / F3 |
+| Saltar de arena (solo pruebas) | F1 a F5 |
 | Volver al menú | Esc |
 
 ![Menú principal de Colossus](Docs/menu.png)
@@ -145,14 +164,14 @@ Empiezas la partida con 2 puntos (solo alcanzan para atributos). Después de cad
 ## Estado del proyecto
 
 **Ya funciona**
-- ✅ Tres jefes completos, cada uno con su arena, sus ataques y su comportamiento.
-- ✅ Resumen de rendimiento, notas S/A/B/C, tienda de puntos y cinco habilidades, más el parry de inicio.
+- ✅ Cinco jefes completos, cada uno con su arena, sus ataques y su comportamiento.
+- ✅ Resumen de rendimiento, notas S/A/B/C, tienda de puntos y nueve habilidades, más el parry de inicio.
 - ✅ Defensa con cubrirse y parry, salto con peso, dash con cargas.
 - ✅ Sin daño por tocar a los jefes: solo sus ataques hacen daño.
 - ✅ Menú principal, puerta entre arenas y reinicio de partida.
 
 **En camino**
-- 🔧 **Más jefes**: la meta es ir bastante más allá de los tres iniciales
+- 🔧 **Un segundo personaje jugable** con su propia pantalla de selección.
 - 🔧 Estamina y ventanas de invulnerabilidad más finas en el dash.
 - 🔧 Puntuación global de la partida y récords guardados en el disco.
 - 🔧 Soporte para mando y publicación en Steam.
@@ -236,7 +255,7 @@ Descarga el `.zip` de la [última release](https://github.com/Anibaaal123/Juego/
 
 ### Estructura Boss Rush
 - **Menú principal:** Jugar, Controles y Salir; se puede usar con mouse o teclado.
-- **3 arenas consecutivas:** Arena 1 (El Demonio, 250 HP) → Arena 2 (El Centinela, 220 HP) → Arena 3 (El Guardián, 450 HP).
+- **5 arenas consecutivas:** Arena 1 (El Demonio, 250 HP) → Arena 2 (El Centinela, 220 HP) → Arena 3 (El Guardián, 450 HP) → Arena 4 (El Caballero Carmesí, 320 HP) → Arena 5 (El Dragón, 600 HP).
 - **Una sola vida:** al morir (o con R) la partida se reinicia desde la Arena 1 y se pierde la build. Esc abandona la partida y vuelve al menú.
 - **Progresión entre arenas:** la vida, los atributos y las habilidades se conservan al pasar de arena.
 - **Victoria:** al derrotar al último jefe se muestra el resumen, el mensaje de victoria y se vuelve al menú principal.
@@ -286,6 +305,10 @@ Se abre antes del primer jefe (con **2 puntos iniciales**, que solo alcanzan par
 | Dash doble | 3 | El dash tiene 2 cargas; cada una se recupera tras la espera del dash |
 | Vampirismo | 3 | Cada golpe que acierta cura 2 HP |
 | Segundo aliento | 4 | Una vez por partida, al caer a 0 HP se revive con el 30 % de la vida y 1.5 s de invulnerabilidad |
+| Salto doble | 3 | Un segundo salto en el aire (se recupera al tocar el suelo) |
+| Coraza | 3 | El siguiente golpe recibido hace la mitad de daño (mínimo 1); se recarga cada 12 s |
+| Contragolpe | 3 | Tras un parry exitoso, el siguiente golpe en 3 s hace ×2 de daño |
+| Furia | 4 | Con menos del 40 % de vida, +35 % de daño |
 
 Un indicador en la esquina inferior izquierda muestra las cargas del dash, el estado del parry y las habilidades obtenidas.
 
@@ -316,12 +339,24 @@ Elige sus ataques al azar según la distancia, sin repetir el mismo dos veces se
 
 Los jefes pueden quedar aturdidos por un parry exitoso contra un golpe cuerpo a cuerpo (1.5 s), salvo mientras rugen o son un pilar de fuego. Contra ataques a distancia (proyectiles, ondas, aliento de fuego) el parry anula el daño, y a los proyectiles los devuelve, pero no aturde.
 
+### Jefe 4 — El Caballero Carmesí (duelista, 320 HP)
+- Corre a 6.5 u/s y descansa 0.9 s entre ataques. Sus golpes cuerpo a cuerpo se pueden parar (y aturden 1.5 s).
+- **Tajo** 25 HP (0.5 s de aviso) · **Estocada** 30 HP (se lanza 8 u) · **Salto cortante** 30 HP · **Dagas:** 3 en abanico, 12 HP c/u, se devuelven con un parry.
+- **Fase 2 al 50 %:** ×1.3 de velocidad, descansos ×0.65 y **combo de 3 tajos** (15 HP c/u).
+
+### Jefe 5 — El Dragón (final, 600 HP)
+- Se arrastra a 2.4 u/s manteniendo distancia.
+- **Aliento de fuego** 30 HP (1.1 s de aviso; es a distancia, el parry no aturde) · **Latigazo de cola** 30 HP (0.8 s de aviso, 17 u de ancho) · **Lluvia de fuego** 15 HP (5 columnas; 8 en fase 2).
+- **Fase 2 al 50 %:** ×1.3 de velocidad, descansos ×0.7 y aliento doble.
+
 ### Ambientes
-- **Tamaño:** las arenas 1 y 2 miden 52 u de ancho (antes 64) con la cámara más cerca; la Arena 3 mide 40 u.
+- **Tamaño:** las arenas 1 y 2 miden 52 u de ancho (antes 64) con la cámara más cerca; las arenas 3 y 4 miden 40 u y la 5, 48 u.
 - **Terreno (arenas 1 y 2):** plataformas como islas de roca con pasto y calaveras, y un suelo de pasto sobre adoquines morados. Los colliders no cambian: es solo aspecto.
 - **Arena 1:** columnas laterales de fuego que dañan de forma periódica.
 - **Arena 2 — Géiseres de fuego:** 4 grietas en el suelo; en cada ciclo 2 al azar parpadean 1.0 s (brotan llamas bajas que avisan) y luego lanzan una columna de fuego hacia arriba durante 2.0 s (unos 8 u de alto), que daña **15 HP cada 0.5 s** a quien esté dentro. El jefe es inmune a este fuego. (En el GDD era un piso eléctrico que además ralentizaba; se cambió a fuego para que encaje con el jefe.)
 - **Arena 3 — Arena entre columnas:** 40 u de ancho entre dos columnas de piedra, con sombra a los costados y sin plataformas ni trampas: el duelo es solo contra El Guardián.
+
+- **Arenas 4 y 5:** igual que la 3 (entre columnas, sin plataformas ni trampas), con fondo azulado para el Caballero y rojizo para el Dragón.
 
 ### Interfaz, sonido y game feel
 - Barras de vida del jugador y del jefe, mensajes en pantalla, resumen de combate, tienda de mejoras e indicador de habilidades.
@@ -353,6 +388,8 @@ Los jefes pueden quedar aturdidos por un parry exitoso contra un golpe cuerpo a 
 - **`Scripts/Bosses/DemonBoss.cs`**: IA del Jefe 1 (aliento, picada, lluvia de fuego, fase 2 con rugido, elección aleatoria de ataques y aturdimiento).
 - **`Scripts/Bosses/CentinelaBoss.cs`**: IA del Jefe 2 (movimiento a distancia, bola de fuego, abanico, fuego rasante, embestida, golpe de brasas y pilar de fuego con teletransporte).
 - **`Scripts/Bosses/OgreBoss.cs`**: IA del Jefe 3 (garrotazo, salto aplastante, golpe devastador del 50 % de vida, embestida y fase 2 sin garrote).
+- **`Scripts/Bosses/KnightBoss.cs`**: IA del Jefe 4 (tajo, estocada, salto cortante, dagas y combo de fase 2).
+- **`Scripts/Bosses/DragonBoss.cs`**: IA del Jefe 5 (aliento de fuego, latigazo de cola, lluvia de fuego y fase 2).
 - **`Scripts/Bosses/GroundWave.cs`**: onda que recorre el suelo tras el salto del Guardián; se esquiva saltando.
 - **`Scripts/Bosses/BossProjectile.cs`**: proyectil enemigo en línea recta; con un parry exitoso rebota hacia el jefe.
 - **`Scripts/Bosses/IStunnable.cs`**: interfaz de los jefes que pueden quedar aturdidos.
@@ -364,7 +401,7 @@ Los jefes pueden quedar aturdidos por un parry exitoso contra un golpe cuerpo a 
 ### Boss Rush: puntos, tienda y build
 - **`Scripts/Run/BuildCatalog.cs`**: catálogo de atributos y habilidades con sus costos, valores y textos.
 - **`Scripts/Run/RunState.cs`**: estado de la partida entre escenas (puntos, niveles de atributos, habilidades, vida arrastrada).
-- **`Scripts/Run/DebugArenaJump.cs`**: atajo de pruebas: F1, F2 y F3 saltan a la Arena 1, 2 o 3 (a la 2 y 3 con una build de ejemplo). Se borra antes de publicar.
+- **`Scripts/Run/DebugArenaJump.cs`**: atajo de pruebas: F1 a F5 saltan a la Arena 1 a 5 (de la 2 en adelante con una build de ejemplo). Se borra antes de publicar.
 - **`Scripts/Run/CombatStats.cs`**: mide tiempo, golpes recibidos, precisión y parries del combate actual.
 - **`Scripts/Run/PerformanceReport.cs`**: calcula el puntaje, la nota (S/A/B/C) y los puntos de mejora de un combate.
 - **`Scripts/Run/PlayerRunStats.cs`**: aplica al jugador su build al entrar a cada arena y al comprar mejoras.
@@ -385,7 +422,8 @@ Los jefes pueden quedar aturdidos por un parry exitoso contra un golpe cuerpo a 
 - **`Scripts/Common/SimpleSpriteAnimation.cs`**, **`FadeAndDestroy.cs`**, **`WarningPulse.cs`**: animación por cuadros, desvanecido de efectos y parpadeo de advertencias.
 - **`Editor/ArenaBuilder.Resize.cs`**: tamaño de las arenas 1 y 2 (paredes, plataformas, calaveras y cámara).
 - **`Editor/ArenaBuilder.cs`**: menú *Colossus → Construir Boss Rush* que configura la Arena 1, aplica el arte del terreno (plataformas y suelo), genera las arenas 2 y 3 (conservando sus GUID) y ordena las escenas en Build Settings.
-- **`Editor/ArenaBuilder.Arena3.cs`**: construye la Arena 3 (arena abierta entre columnas, sombra y El Guardián).
+- **`Editor/ArenaBuilder.Arena3.cs`**: construye la Arena 3 (arena abierta entre columnas, sombra y El Guardián) y el encuadre compartido de las arenas 3 a 5.
+- **`Editor/ArenaBuilder.Arena45.cs`**: construye las arenas 4 y 5 (El Caballero y El Dragón), sus animaciones y el prefab de la daga.
 - **`Editor/MenuBuilder.cs`**: menú *Colossus → Construir Menú Principal* que genera la escena del menú.
 
 ### Heredados del prototipo (sin uso en las escenas actuales)

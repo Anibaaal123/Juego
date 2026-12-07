@@ -31,6 +31,10 @@ public class PlayerHealth : MonoBehaviour
     private bool isDead = false;
     private float invulnerableUntil = -1f;
     private PlayerGuard guard;
+    private float armorReadyTime;
+
+    public bool ArmorReady => Time.time >= armorReadyTime;
+    public float ArmorRemaining => Mathf.Max(0f, armorReadyTime - Time.time);
 
     [HideInInspector] public bool isInvulnerable = false;
 
@@ -92,6 +96,14 @@ public class PlayerHealth : MonoBehaviour
                 if (guard.TryAbsorb(ranged)) return;                        // Parry: el golpe se anula por completo
                 if (guard.IsGuarding) damage = guard.Block(damage);     // Cubierto: se recibe solo una parte
             }
+        }
+
+        // Habilidad Coraza: el golpe se reduce a la mitad y la coraza tarda en recargarse
+        if (!unblockable && RunState.Has(SkillType.Coraza) && ArmorReady)
+        {
+            armorReadyTime = Time.time + BuildCatalog.ArmorCooldown;
+            damage = Mathf.Max(1, Mathf.CeilToInt(damage * (1f - BuildCatalog.ArmorReduction)));
+            GameFeel.FloatingText(transform.position + new Vector3(0f, 2.8f, 0f), "CORAZA", new Color(0.6f, 0.8f, 1f), 1.1f);
         }
 
         currentHealth = Mathf.Max(0, currentHealth - damage);

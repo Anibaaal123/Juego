@@ -42,6 +42,7 @@ public class PlayerMovement : MonoBehaviour
     private bool jumpHeld;
     private float horizontalInput;
     private bool isGrounded;
+    private bool airJumpUsed;
     private bool isDashing = false;
 
     // Cargas del dash: 1 (2 con la habilidad "Dash doble"). Cada carga se recupera tras 'dashCooldown' segundos.
@@ -121,9 +122,15 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // Salto
-        if (Input.GetButtonDown("Jump") && isGrounded)
+        if (isGrounded) airJumpUsed = false;
+        if (Input.GetButtonDown("Jump"))
         {
-            Jump();
+            if (isGrounded) Jump();
+            else if (RunState.Has(SkillType.SaltoDoble) && !airJumpUsed)
+            {
+                airJumpUsed = true;
+                Jump();
+            }
         }
 
         // Dash con Shift

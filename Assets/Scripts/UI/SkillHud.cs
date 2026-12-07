@@ -11,6 +11,7 @@ public class SkillHud : MonoBehaviour
     private Text text;
     private PlayerMovement movement;
     private PlayerGuard parry;
+    private PlayerHealth health;
 
     public static SkillHud Create(GameObject player)
     {
@@ -18,6 +19,7 @@ public class SkillHud : MonoBehaviour
         var hud = go.AddComponent<SkillHud>();
         hud.movement = player.GetComponent<PlayerMovement>();
         hud.parry = player.GetComponent<PlayerGuard>();
+        hud.health = player.GetComponent<PlayerHealth>();
 
         Canvas canvas = UiKit.CreateCanvas("SkillHudCanvas", 50, go.transform);
         hud.text = UiKit.MakeText(canvas.transform, "Texto", "", 30, Color.white, Vector2.zero,
@@ -42,7 +44,10 @@ public class SkillHud : MonoBehaviour
         if (RunState.Has(SkillType.SegundoAliento))
             sb.AppendLine("SEGUNDO ALIENTO  " + (RunState.SecondWindUsed ? "usado" : "listo"));
 
-        string[] passive = new[] { SkillType.Combo, SkillType.OndaEspada, SkillType.Vampirismo }
+        if (RunState.Has(SkillType.Coraza) && health != null)
+            sb.AppendLine("CORAZA  " + (health.ArmorReady ? "LISTA" : $"{health.ArmorRemaining:0.0} s"));
+
+        string[] passive = new[] { SkillType.Combo, SkillType.OndaEspada, SkillType.Vampirismo, SkillType.SaltoDoble, SkillType.Contragolpe, SkillType.Furia }
                            .Where(RunState.Has).Select(BuildCatalog.SkillName).ToArray();
         if (passive.Length > 0) sb.AppendLine(string.Join("  ·  ", passive));
 
