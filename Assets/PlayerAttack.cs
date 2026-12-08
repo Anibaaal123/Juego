@@ -231,7 +231,7 @@ public class PlayerAttack : MonoBehaviour
             float pitch = kind == AttackKind.Charged ? 0.8f : kind == AttackKind.Finisher ? 0.9f : 1f;
             audioSource.pitch = heroine ? pitch * 1.4f : pitch;      // la espada de la Heroína suena más aguda y ligera
             audioSource.PlayOneShot(swordSlashSound, heroine ? 0.7f : 1f);
-            if (heroine) HeroineVoice.Play(this, kind == AttackKind.Charged ? VoiceKind.Charged : VoiceKind.Attack);
+            if (heroine) HeroineVoice.Play(this, kind == AttackKind.Charged ? VoiceKind.Charged : VoiceKind.Attack, 0.6f);
         }
 
         yield return new WaitForSeconds(windupTime);
@@ -291,8 +291,7 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
-        // La Heroína lanza la onda de espada en todos sus golpes cargados (sin comprar la habilidad)
-        if (kind == AttackKind.Charged && (RunState.Has(SkillType.OndaEspada) || GameSettings.Character == 1))
+        if (kind == AttackKind.Charged && RunState.Has(SkillType.OndaEspada))
         {
             bool left = spriteRenderer != null && spriteRenderer.flipX;
             int order = spriteRenderer != null ? spriteRenderer.sortingOrder + 1 : 10;

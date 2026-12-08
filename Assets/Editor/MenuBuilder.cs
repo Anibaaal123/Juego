@@ -85,26 +85,46 @@ public static class MenuBuilder
         // Panel principal con botones
         var mainPanel = new GameObject("PanelPrincipal", typeof(RectTransform));
         mainPanel.transform.SetParent(canvasGo.transform, false);
-        Place((RectTransform)mainPanel.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -120f), new Vector2(520f, 620f));
+        Place((RectTransform)mainPanel.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -120f), new Vector2(520f, 460f));
 
-        Button playButton = CreateButton(mainPanel.transform, "Jugar", "JUGAR", font, new Vector2(0f, 240f));
-        Button difficultyButton = CreateButton(mainPanel.transform, "Dificultad", "DIFICULTAD", font, new Vector2(0f, 160f));
-        Button characterButton = CreateButton(mainPanel.transform, "Personaje", "PERSONAJE", font, new Vector2(0f, 80f));
-        Button tutorialButton = CreateButton(mainPanel.transform, "Tutorial", "TUTORIAL", font, new Vector2(0f, 0f));
-        Button recordsButton = CreateButton(mainPanel.transform, "Records", "RÉCORDS", font, new Vector2(0f, -80f));
-        Button controlsButton = CreateButton(mainPanel.transform, "Controles", "CONTROLES", font, new Vector2(0f, -160f));
-        Button quitButton = CreateButton(mainPanel.transform, "Salir", "SALIR", font, new Vector2(0f, -240f));
+        Button playButton = CreateButton(mainPanel.transform, "Jugar", "JUGAR", font, new Vector2(0f, 160f));
+        Button tutorialButton = CreateButton(mainPanel.transform, "Tutorial", "TUTORIAL", font, new Vector2(0f, 80f));
+        Button recordsButton = CreateButton(mainPanel.transform, "Records", "RÉCORDS", font, new Vector2(0f, 0f));
+        Button controlsButton = CreateButton(mainPanel.transform, "Controles", "CONTROLES", font, new Vector2(0f, -80f));
+        Button quitButton = CreateButton(mainPanel.transform, "Salir", "SALIR", font, new Vector2(0f, -160f));
 
-        // Botones más bajos y con letra más chica para que entren siete
-        foreach (Button b in new[] { playButton, difficultyButton, characterButton, tutorialButton, recordsButton, controlsButton, quitButton })
+        foreach (Button b in new[] { playButton, tutorialButton, recordsButton, controlsButton, quitButton })
         {
             ((RectTransform)b.transform).sizeDelta = new Vector2(520f, 70f);
             b.GetComponentInChildren<Text>().fontSize = 34;
         }
+
+        // Panel de nueva partida: elegir personaje y dificultad (aparece al apretar JUGAR)
+        var setupPanel = CreateImage(canvasGo.transform, "PanelNuevaPartida", LoadSprite(ButtonSpritePath), new Color(0.06f, 0.02f, 0.1f, 1f));
+        setupPanel.type = Image.Type.Sliced;
+        Place(setupPanel.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -120f), new Vector2(1000f, 640f));
+        var setupTitle = CreateText(setupPanel.transform, "Titulo", "NUEVA PARTIDA", font, 56, Gold, FontStyle.Bold);
+        Place(setupTitle.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -60f), new Vector2(900f, 80f));
+        Button characterButton = CreateButton(setupPanel.transform, "Personaje", "PERSONAJE", font, new Vector2(0f, 120f));
+        Button difficultyButton = CreateButton(setupPanel.transform, "Dificultad", "DIFICULTAD", font, new Vector2(0f, 20f));
+        foreach (Button b in new[] { characterButton, difficultyButton })
+        {
+            ((RectTransform)b.transform).sizeDelta = new Vector2(760f, 80f);
+            b.GetComponentInChildren<Text>().fontSize = 36;
+        }
         Text difficultyLabel = difficultyButton.GetComponentInChildren<Text>();
         Text characterLabel = characterButton.GetComponentInChildren<Text>();
-        var difficultyDescription = CreateText(canvasGo.transform, "DescripcionDificultad", "", font, 28, new Color(0.9f, 0.88f, 1f), FontStyle.Bold);
-        Place(difficultyDescription.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 60f), new Vector2(1500f, 100f));
+        var difficultyDescription = CreateText(setupPanel.transform, "Descripcion", "", font, 28, new Color(0.9f, 0.88f, 1f), FontStyle.Bold);
+        difficultyDescription.horizontalOverflow = HorizontalWrapMode.Wrap;
+        Place(difficultyDescription.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -110f), new Vector2(880f, 150f));
+        Button startButton = CreateButton(setupPanel.transform, "Empezar", "EMPEZAR", font, new Vector2(-215f, -250f));
+        Button setupBack = CreateButton(setupPanel.transform, "Volver", "VOLVER", font, new Vector2(215f, -250f));
+        foreach (Button b in new[] { startButton, setupBack })
+        {
+            ((RectTransform)b.transform).sizeDelta = new Vector2(380f, 80f);
+            b.GetComponentInChildren<Text>().fontSize = 36;
+        }
+        setupPanel.gameObject.SetActive(false);
 
         // Panel de controles
         var controlsPanel = CreateImage(canvasGo.transform, "PanelControles", LoadSprite(ButtonSpritePath), new Color(0.06f, 0.02f, 0.1f, 1f));
@@ -175,6 +195,8 @@ public static class MenuBuilder
         so.FindProperty("difficultyLabel").objectReferenceValue = difficultyLabel;
         so.FindProperty("difficultyDescription").objectReferenceValue = difficultyDescription;
         so.FindProperty("characterLabel").objectReferenceValue = characterLabel;
+        so.FindProperty("setupPanel").objectReferenceValue = setupPanel.gameObject;
+        so.FindProperty("startButton").objectReferenceValue = startButton;
         so.FindProperty("heroImage").objectReferenceValue = hero;
         so.FindProperty("heroSprite").objectReferenceValue = LoadSprite(HeroSpritePath);
         so.FindProperty("heroineSprite").objectReferenceValue = LoadSprite("Assets/Characters/Heroine/Idle/player-idle-1.png");
@@ -195,7 +217,9 @@ public static class MenuBuilder
         UnityEventTools.AddPersistentListener(tutorialNext.onClick, menu.TutorialNext);
         UnityEventTools.AddPersistentListener(tutorialPrev.onClick, menu.TutorialPrevious);
         UnityEventTools.AddPersistentListener(recordsBack.onClick, menu.ShowMain);
-        UnityEventTools.AddPersistentListener(playButton.onClick, menu.Play);
+        UnityEventTools.AddPersistentListener(playButton.onClick, menu.ShowSetup);
+        UnityEventTools.AddPersistentListener(startButton.onClick, menu.Play);
+        UnityEventTools.AddPersistentListener(setupBack.onClick, menu.ShowMain);
         UnityEventTools.AddPersistentListener(controlsButton.onClick, menu.ShowControls);
         UnityEventTools.AddPersistentListener(quitButton.onClick, menu.Quit);
         UnityEventTools.AddPersistentListener(backButton.onClick, menu.ShowMain);

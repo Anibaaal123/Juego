@@ -19,6 +19,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Text difficultyLabel;
     [SerializeField] private Text difficultyDescription;
     [SerializeField] private Text characterLabel;
+    [SerializeField] private GameObject setupPanel;
+    [SerializeField] private Button startButton;
     [SerializeField] private Image heroImage;
     [SerializeField] private Sprite heroSprite;
     [SerializeField] private Sprite heroineSprite;
@@ -81,6 +83,7 @@ public class MainMenu : MonoBehaviour
         {
             if (controlsPanel != null && controlsPanel.activeSelf) Select(controlsBackButton);
             else if (recordsPanel != null && recordsPanel.activeSelf) Select(recordsBackButton);
+            else if (setupPanel != null && setupPanel.activeSelf) Select(startButton);
             else if (tutorialPanel != null && tutorialPanel.activeSelf) Select(tutorialNextButton);
             else Select(firstButton);
         }
@@ -131,10 +134,18 @@ public class MainMenu : MonoBehaviour
     private void HideAll()
     {
         if (mainPanel != null) mainPanel.SetActive(false);
-        if (difficultyDescription != null) difficultyDescription.gameObject.SetActive(false);
         if (controlsPanel != null) controlsPanel.SetActive(false);
         if (tutorialPanel != null) tutorialPanel.SetActive(false);
+        if (setupPanel != null) setupPanel.SetActive(false);
         if (recordsPanel != null) recordsPanel.SetActive(false);
+    }
+
+    public void ShowSetup()
+    {
+        HideAll();
+        if (setupPanel != null) setupPanel.SetActive(true);
+        RefreshSettingsLabels();
+        Select(startButton);
     }
 
     public void ShowControls()
@@ -148,7 +159,6 @@ public class MainMenu : MonoBehaviour
     {
         HideAll();
         if (mainPanel != null) mainPanel.SetActive(true);
-        if (difficultyDescription != null) difficultyDescription.gameObject.SetActive(true);
         Select(firstButton);
     }
 

@@ -23,10 +23,10 @@ public static class HeroineVoice
         float length, f0Start, f0End, f1, f2, breath, vibrato;
         switch (kind)
         {
-            case VoiceKind.Charged: length = 0.42f; f0Start = 420f; f0End = 520f; f1 = 850f; f2 = 1450f; breath = 0.6f; vibrato = 0.012f; break;
-            case VoiceKind.Hurt: length = 0.32f; f0Start = 470f; f0End = 340f; f1 = 780f; f2 = 1250f; breath = 0.15f; vibrato = 0.02f; break;
-            case VoiceKind.Death: length = 0.75f; f0Start = 430f; f0End = 210f; f1 = 700f; f2 = 1150f; breath = 0.1f; vibrato = 0.03f; break;
-            default: length = 0.24f; f0Start = 400f; f0End = 330f; f1 = 820f; f2 = 1400f; breath = 0.5f; vibrato = 0.01f; break;
+            case VoiceKind.Charged: length = 0.42f; f0Start = 485f; f0End = 600f; f1 = 920f; f2 = 1560f; breath = 0.25f; vibrato = 0.012f; break;
+            case VoiceKind.Hurt: length = 0.32f; f0Start = 540f; f0End = 390f; f1 = 840f; f2 = 1350f; breath = 0.07f; vibrato = 0.02f; break;
+            case VoiceKind.Death: length = 0.75f; f0Start = 495f; f0End = 240f; f1 = 760f; f2 = 1240f; breath = 0.05f; vibrato = 0.03f; break;
+            default: length = 0.24f; f0Start = 460f; f0End = 380f; f1 = 890f; f2 = 1510f; breath = 0.2f; vibrato = 0.01f; break;
         }
 
         int samples = Mathf.RoundToInt(rate * length);
@@ -61,9 +61,9 @@ public static class HeroineVoice
             noise = Mathf.Lerp(noise, raw, 0.35f);
             s += hp * breath * Mathf.Exp(-t * 22f);
 
-            float attack = Mathf.Clamp01(t / 0.015f);
+            float attack = Mathf.Clamp01(t / 0.03f);
             float release = Mathf.Clamp01((length - t) / (length * 0.45f));
-            data[i] = Mathf.Clamp(s * attack * release * 0.85f, -1f, 1f);
+            data[i] = Mathf.Clamp(s * attack * release * 0.6f, -1f, 1f);
         }
 
         AudioClip clip = AudioClip.Create("VozHeroina_" + kind, samples, 1, rate, false);
@@ -72,7 +72,7 @@ public static class HeroineVoice
     }
 
     /// <summary>Reproduce la voz en una fuente de audio aparte (para no heredar el tono de la espada).</summary>
-    public static void Play(Component owner, VoiceKind kind, float volume = 0.8f)
+    public static void Play(Component owner, VoiceKind kind, float volume = 0.65f)
     {
         if (owner == null) return;
         Transform child = owner.transform.Find("Voz");

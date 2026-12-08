@@ -144,7 +144,7 @@ Empiezas la partida con 2 puntos (solo alcanzan para atributos). Después de cad
 
 **Dificultad** (se elige en el menú principal): **Fácil** (jefes con 80 % de vida, recibes 70 % del daño), **Normal** y **Difícil** (jefes con 135 % de vida, recibes 130 % del daño y cada jefe da +1 punto de mejora).
 
-**Personajes:** el **Cazador** (equilibrado) y la **Heroína** (+15 % de velocidad, −15 HP y −10 % de daño; su golpe cargado lanza siempre una onda de espada y tiene voz propia).
+**Personajes:** el **Cazador** (equilibrado) y la **Heroína** (+15 % de velocidad, −15 HP y −10 % de daño; empieza con Onda de espada y tiene voz propia; el Cazador empieza con Combo de 3 golpes. La habilidad de inicio no aparece en la tienda).
 
 **Avisos sonoros:** dos pitidos agudos = golpe cuerpo a cuerpo (parry) · silbido que baja = proyectil o aliento · pulsos graves = zona marcada en el suelo u onda · barrido que sube = embestida o salto · zumbido grave = golpe devastador.
 
