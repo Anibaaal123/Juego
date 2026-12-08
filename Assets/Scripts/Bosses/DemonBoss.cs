@@ -184,6 +184,7 @@ public class DemonBoss : MonoBehaviour, IStunnable
 
     private IEnumerator BreathRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Ranged);
         SetVelocity(Vector2.zero);
         if (animator != null) animator.SetTrigger("Attack");
         PlaySound(attackSound);
@@ -212,6 +213,7 @@ public class DemonBoss : MonoBehaviour, IStunnable
 
     private IEnumerator DiveRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Rush);
         // 1. Se eleva hacia un costado del jugador
         float side = transform.position.x < player.position.x ? -1f : 1f;
         Vector2 risePoint = new Vector2(ClampX(player.position.x + side * diveSideOffset), player.position.y + diveRiseHeight);
@@ -252,6 +254,7 @@ public class DemonBoss : MonoBehaviour, IStunnable
 
     private IEnumerator RainRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Ground);
         // 1. Sube sobre el jugador
         Vector2 top = new Vector2(ClampX(player.position.x), groundY + rainHeightAboveGround);
         yield return FlyTo(top, flightSpeed * 3f * SpeedMultiplier, 1.5f);

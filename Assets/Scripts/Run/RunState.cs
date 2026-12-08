@@ -28,6 +28,11 @@ public static class RunState
     /// <summary>Jefes vencidos en esta partida.</summary>
     public static int BossesDefeated { get; set; }
 
+    private static readonly HashSet<RelicType> relics = new HashSet<RelicType>();
+
+    public static bool HasRelic(RelicType relic) => relics.Contains(relic);
+    public static void AddRelic(RelicType relic) => relics.Add(relic);
+
     public static int StatLevel(StatType stat) => statLevels[(int)stat];
 
     /// <summary>El Parry viene incluido desde el inicio; el resto de las habilidades se compran en la tienda.</summary>
@@ -64,6 +69,7 @@ public static class RunState
         Points = InitialPoints;
         for (int i = 0; i < statLevels.Length; i++) statLevels[i] = 0;
         skills.Clear();
+        relics.Clear();
         CarriedHealth = -1;
         SecondWindUsed = false;
         StartShopDone = false;

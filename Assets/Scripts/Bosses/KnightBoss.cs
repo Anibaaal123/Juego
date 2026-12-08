@@ -244,6 +244,7 @@ public class KnightBoss : MonoBehaviour, IStunnable
     // 1. Tajo
     private IEnumerator SlashRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Melee);
         FaceTarget();
         Vector2 center = BoxAhead(slashBoxForward, slashBoxSize);
         SpawnMarker(center.x, slashBoxSize.x);
@@ -262,6 +263,7 @@ public class KnightBoss : MonoBehaviour, IStunnable
     // 2. Estocada
     private IEnumerator ThrustRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Rush);
         FaceTarget();
         float dir = Forward;
         float length = Mathf.Min(thrustDistance, Mathf.Abs((dir > 0f ? arenaMaxX : arenaMinX) - transform.position.x));
@@ -290,6 +292,7 @@ public class KnightBoss : MonoBehaviour, IStunnable
     // 3. Salto con tajo
     private IEnumerator LeapRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Rush);
         float startX = transform.position.x;
         float targetX = Mathf.Clamp(player.position.x, arenaMinX, arenaMaxX);
         SpawnMarker(targetX, landingBoxSize.x);
@@ -319,6 +322,7 @@ public class KnightBoss : MonoBehaviour, IStunnable
     // 4. Dagas
     private IEnumerator DaggersRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Ranged);
         FaceTarget();
         FreezePose("Slash", 0.25f);
         yield return Telegraph(daggerTelegraph);
@@ -349,6 +353,7 @@ public class KnightBoss : MonoBehaviour, IStunnable
     // 5. Combo de tres tajos (fase 2)
     private IEnumerator ComboRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Melee);
         FaceTarget();
         FreezePose("Slash", 0.25f);
         yield return Telegraph(comboTelegraph);
@@ -386,6 +391,7 @@ public class KnightBoss : MonoBehaviour, IStunnable
     // 6. Tajo de onda: un corte a ras de suelo que cruza la arena (se salta)
     private IEnumerator WaveSlashRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Ground);
         FaceTarget();
         FreezePose("Slash", 0.25f);
         yield return Telegraph(waveTelegraph);
@@ -409,6 +415,7 @@ public class KnightBoss : MonoBehaviour, IStunnable
     // 7. Torbellino: gira y corta a ambos lados (hay que saltar o alejarse)
     private IEnumerator WhirlRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Melee);
         Vector2 center = new Vector2(transform.position.x, groundY + whirlBoxSize.y * 0.5f);
         SpawnMarker(center.x, whirlBoxSize.x);
 
@@ -433,6 +440,7 @@ public class KnightBoss : MonoBehaviour, IStunnable
     // 8. Lluvia de dagas: marca el suelo y deja caer dagas desde arriba
     private IEnumerator DaggerRainRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Ground);
         if (daggerPrefab == null) yield break;
 
         FaceTarget();

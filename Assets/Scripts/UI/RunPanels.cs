@@ -37,9 +37,13 @@ public static class RunPanels
 
     // ---------------- Pausa ----------------
 
+    /// <summary>True mientras hay un panel (resumen, tienda, reliquias o pausa) abierto.</summary>
+    public static bool Paused { get; private set; }
+
     /// <summary>Pausa o reanuda el juego y bloquea los controles del jugador mientras hay un panel abierto.</summary>
     public static void SetPaused(bool paused)
     {
+        Paused = paused;
         Time.timeScale = paused ? 0f : 1f;
         SetEnabled(Object.FindFirstObjectByType<PlayerMovement>(), !paused);
         SetEnabled(Object.FindFirstObjectByType<PlayerAttack>(), !paused);

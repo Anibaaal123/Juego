@@ -53,6 +53,8 @@ public class BossArenaManager : MonoBehaviour
     private void Start()
     {
         Time.timeScale = 1f;
+        RunPanels.SetPaused(false);
+        PauseMenu.EnsureExists();
         ShowMessage("");
         if (boss != null) boss.Died += _ => StartCoroutine(VictorySequence());
         StartCoroutine(StartSequence());
@@ -60,11 +62,7 @@ public class BossArenaManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(backToMenuKey))
-        {
-            RunState.Reset();
-            SceneManager.LoadScene(GameScenes.MainMenu);
-        }
+        // Esc abre el menú de pausa (ver PauseMenu), que también ofrece volver al menú principal
     }
 
     private IEnumerator StartSequence()
@@ -96,11 +94,17 @@ public class BossArenaManager : MonoBehaviour
         // Si el jugador murió mientras tanto, su reinicio de partida ya está en marcha
         if (playerHealth != null && playerHealth.IsDead) yield break;
 
+        // Récords guardados en el disco
+        bool newRecord = SaveData.RegisterBoss(RunState.BossesDefeated, report.Seconds, report.Grade);
+
         yield return RunPanels.ShowSummary(report, bossName, isLastArena);
         RunState.BossesDefeated++;
+        if (newRecord) GameFeel.FloatingText(playerObj != null ? playerObj.transform.position + new Vector3(0f, 3.4f, 0f) : Vector3.zero,
+                                             "¡NUEVO RÉCORD!", new Color(1f, 0.85f, 0.3f), 1.8f);
 
         if (isLastArena)
         {
+            SaveData.RegisterVictory();
             ShowMessage("¡VICTORIA!\nDerrotaste a todos los jefes");
             yield return new WaitForSeconds(finalVictoryDelay);
             RunState.Reset();
@@ -108,7 +112,7 @@ public class BossArenaManager : MonoBehaviour
             yield break;
         }
 
-        RunState.Points += report.Points;
+        RunState.Points += report.Points + GameSettings.BonusPoints;
 
         if (healPlayerOnVictory)
         {
@@ -116,7 +120,13 @@ public class BossArenaManager : MonoBehaviour
             ShowMessage("Vida restaurada");
         }
 
-        if (offerUpgrades) yield return RunPanels.ShowShop(false);
+        if (offerUpgrades)
+        {
+            yield return RunPanels.ShowShop(false);
+            yield return RelicPanel.Show();
+            PlayerRunStats runStats = playerObj != null ? playerObj.GetComponent<PlayerRunStats>() : null;
+            if (runStats != null) { runStats.ApplyStats(); runStats.RefreshHealthCap(); }
+        }
 
         yield return new WaitForSeconds(doorOpenDelay);
         exitDoor.Open();

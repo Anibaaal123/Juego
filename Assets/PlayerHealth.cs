@@ -88,6 +88,11 @@ public class PlayerHealth : MonoBehaviour
     {
         if (isDead || isInvulnerable || Time.time < invulnerableUntil) return;
 
+        // Dificultad: multiplica el daño recibido
+        float taken = GameSettings.DamageTakenMultiplier;
+        if (RunState.HasRelic(RelicType.PactoDeSangre)) taken *= RelicCatalog.PactDamageTaken;
+        damage = Mathf.Max(1, Mathf.RoundToInt(damage * taken));
+
         if (!unblockable)
         {
             if (guard == null) guard = GetComponent<PlayerGuard>();
@@ -115,7 +120,11 @@ public class PlayerHealth : MonoBehaviour
         UpdateHealthUI();
         GameFeel.Shake(0.2f, 0.15f);
 
-        if (audioSource != null && hurtSound != null && currentHealth > 0)
+        if (GameSettings.Character == 1)
+        {
+            if (currentHealth > 0) HeroineVoice.Play(this, VoiceKind.Hurt);
+        }
+        else if (audioSource != null && hurtSound != null && currentHealth > 0)
         {
             audioSource.PlayOneShot(hurtSound);
         }
@@ -174,7 +183,11 @@ public class PlayerHealth : MonoBehaviour
         if (isDead) return;
         isDead = true;
 
-        if (audioSource != null && deathSound != null)
+        if (GameSettings.Character == 1)
+        {
+            HeroineVoice.Play(this, VoiceKind.Death);
+        }
+        else if (audioSource != null && deathSound != null)
         {
             audioSource.PlayOneShot(deathSound);
         }

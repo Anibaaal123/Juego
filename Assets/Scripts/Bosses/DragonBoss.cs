@@ -219,6 +219,7 @@ public class DragonBoss : MonoBehaviour, IStunnable
     // 1. Aliento de fuego
     private IEnumerator BreathRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Ranged);
         int breaths = phase2 ? 2 : 1;
         for (int i = 0; i < breaths; i++)
         {
@@ -245,6 +246,7 @@ public class DragonBoss : MonoBehaviour, IStunnable
     // 2. Azote de cola
     private IEnumerator TailRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Melee);
         FaceTarget();
         Vector2 center = new Vector2(transform.position.x, groundY + tailBoxSize.y * 0.5f);
         SpawnMarker(center.x, tailBoxSize.x);
@@ -264,6 +266,7 @@ public class DragonBoss : MonoBehaviour, IStunnable
     // 3. Lluvia de meteoros
     private IEnumerator RainRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Ground);
         FaceTarget();
         PlaySound(attackSound);
         ShowArenaMessage("¡LLUVIA DE FUEGO!");
@@ -300,6 +303,7 @@ public class DragonBoss : MonoBehaviour, IStunnable
     // 4. Mordisco: ataque rápido a corta distancia (se puede parar con un parry)
     private IEnumerator BiteRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Melee);
         FaceTarget();
         Vector2 center = BoxAhead(biteBoxForward, biteBoxSize);
         SpawnMarker(center.x, biteBoxSize.x);
@@ -319,6 +323,7 @@ public class DragonBoss : MonoBehaviour, IStunnable
     // 5. Bolas de fuego: abanico de proyectiles desde la boca (se pueden devolver con un parry)
     private IEnumerator FireballsRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Ranged);
         if (fireballPrefab == null) yield break;
 
         FaceTarget();
@@ -347,6 +352,7 @@ public class DragonBoss : MonoBehaviour, IStunnable
     // 6. Embestida: avisa y cruza la arena hacia el jugador
     private IEnumerator ChargeRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Rush);
         FaceTarget();
         float dir = Forward;
         float startX = transform.position.x;

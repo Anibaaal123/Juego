@@ -216,6 +216,7 @@ public class OgreBoss : MonoBehaviour, IStunnable
     // 1. Garrotazo
     private IEnumerator ClubRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Melee);
         FaceTarget();
         Vector2 boxCenter = new Vector2(transform.position.x + Forward * clubBoxForward, groundY + clubBoxSize.y * 0.5f);
         SpawnMarker(boxCenter.x, clubBoxSize.x);
@@ -235,6 +236,7 @@ public class OgreBoss : MonoBehaviour, IStunnable
     // 2. Salto aplastante
     private IEnumerator LeapRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Rush);
         float startX = transform.position.x;
         float targetX = Mathf.Clamp(player.position.x, arenaMinX, arenaMaxX);
         SpawnMarker(targetX, landingBoxSize.x);
@@ -274,6 +276,7 @@ public class OgreBoss : MonoBehaviour, IStunnable
     // 3. Golpe devastador: quita un % de la vida máxima del jugador
     private IEnumerator DevastatingRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Heavy);
         FaceTarget();
         nextDevastatingTime = Time.time + devastatingCooldown;
         Vector2 boxCenter = new Vector2(transform.position.x + Forward * devastatingBoxForward,
@@ -301,6 +304,7 @@ public class OgreBoss : MonoBehaviour, IStunnable
     // 4. Embestida (fase 2)
     private IEnumerator ChargeRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Rush);
         FaceTarget();
         float dir = Forward;
         float length = Mathf.Abs((dir > 0f ? arenaMaxX : arenaMinX) - transform.position.x);

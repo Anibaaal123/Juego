@@ -97,7 +97,7 @@ public class PlayerGuard : MonoBehaviour
     /// <summary>Abre la ventana del parry.</summary>
     public void Activate()
     {
-        windowEnd = Time.time + window;
+        windowEnd = Time.time + window + (RunState.HasRelic(RelicType.RelojRoto) ? RelicCatalog.ClockWindowBonus : 0f);
         nextReadyTime = windowEnd + missCooldown;
         succeededThisWindow = false;
     }
@@ -126,6 +126,7 @@ public class PlayerGuard : MonoBehaviour
         if (succeededThisWindow) return;
         succeededThisWindow = true;
         if (RunState.Has(SkillType.Contragolpe)) CounterUntil = Time.time + BuildCatalog.CounterWindow;
+        if (RunState.HasRelic(RelicType.SedDeSangre) && health != null) health.Heal(RelicCatalog.ThirstHeal);
 
         CombatStats.RegisterParry();
         nextReadyTime = Time.time; // un parry exitoso no tiene castigo

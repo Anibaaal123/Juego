@@ -133,12 +133,20 @@ Empiezas la partida con 2 puntos (solo alcanzan para atributos). Después de cad
 | ⚔️ **Combo de 3 golpes** | 3 | El tercer golpe seguido hace ×1.8 de daño y empuja al jefe |
 | 🌙 **Onda de espada** | 3 | El golpe cargado lanza un corte a distancia |
 | 💨 **Dash doble** | 3 | Dos esquivas seguidas |
-| 🩸 **Vampirismo** | 3 | Cada golpe que acierta te cura 2 HP |
-| 🔥 **Segundo aliento** | 4 | Una vez por partida, al caer revives con el 30 % de tu vida |
+| 🩸 **Vampirismo** | 3 | Cada golpe que acierta te cura 3 HP |
+| 🔥 **Segundo aliento** | 5 | Una vez por partida, al caer revives con el 30 % de tu vida |
 | 🦘 **Salto doble** | 3 | Un segundo salto en el aire |
 | 🛡️ **Coraza** | 3 | El siguiente golpe que recibas se reduce a la mitad; se recarga cada 12 s |
 | ⚡ **Contragolpe** | 3 | Tras un parry exitoso, tu siguiente golpe en 3 s hace ×2 de daño |
 | 😡 **Furia** | 4 | Con menos del 40 % de vida haces +35 % de daño |
+
+**Reliquias:** después de la tienda eliges 1 de 3 reliquias al azar (sin costo): **Corazón de piedra** (+30 HP máx.), **Filo ardiente** (+15 % de daño), **Botas de viento** (+12 % de velocidad), **Sed de sangre** (cada parry cura 10 HP), **Reloj roto** (parry 0.03 s más largo) y **Pacto de sangre** (+35 % de daño, pero recibes +20 %).
+
+**Dificultad** (se elige en el menú principal): **Fácil** (jefes con 80 % de vida, recibes 70 % del daño), **Normal** y **Difícil** (jefes con 135 % de vida, recibes 130 % del daño y cada jefe da +1 punto de mejora).
+
+**Personajes:** el **Cazador** (equilibrado) y la **Heroína** (+15 % de velocidad, −15 HP y −10 % de daño; su golpe cargado lanza siempre una onda de espada y tiene voz propia).
+
+**Avisos sonoros:** dos pitidos agudos = golpe cuerpo a cuerpo (parry) · silbido que baja = proyectil o aliento · pulsos graves = zona marcada en el suelo u onda · barrido que sube = embestida o salto · zumbido grave = golpe devastador.
 
 ---
 
@@ -155,7 +163,7 @@ Empiezas la partida con 2 puntos (solo alcanzan para atributos). Después de cad
 | Parry | Clic derecho justo antes de un golpe |
 | Reiniciar partida | R |
 | Saltar de arena (solo pruebas) | F1 a F5 |
-| Volver al menú | Esc |
+| Pausa (continuar, reiniciar, volumen, volver al menú) | Esc |
 
 ![Menú principal de Colossus](Docs/menu.png)
 
@@ -168,12 +176,14 @@ Empiezas la partida con 2 puntos (solo alcanzan para atributos). Después de cad
 - ✅ Resumen de rendimiento, notas S/A/B/C, tienda de puntos y nueve habilidades, más el parry de inicio.
 - ✅ Defensa con cubrirse y parry, salto con peso, dash con cargas.
 - ✅ Sin daño por tocar a los jefes: solo sus ataques hacen daño.
-- ✅ Menú principal, puerta entre arenas y reinicio de partida.
+- ✅ Menú principal con **tutorial**, **récords guardados** (mejor tiempo y nota por jefe) y tres **dificultades** (Fácil, Normal y Difícil).
+- ✅ **Menú de pausa** con volumen, y puerta entre arenas con reinicio de partida.
+- ✅ **Avisos sonoros** distintos para cada tipo de ataque de los jefes.
+- ✅ **Reliquias** que eliges entre jefes (1 de 3 al azar) para que cada partida cambie.
+- ✅ **Segundo personaje jugable:** la Heroína, más rápida y ágil pero con menos vida.
 
 **En camino**
-- 🔧 **Un segundo personaje jugable** con su propia pantalla de selección.
 - 🔧 Estamina y ventanas de invulnerabilidad más finas en el dash.
-- 🔧 Puntuación global de la partida y récords guardados en el disco.
 - 🔧 Soporte para mando y publicación en Steam.
 
 ---
@@ -256,7 +266,7 @@ Descarga el `.zip` de la [última release](https://github.com/Anibaaal123/Juego/
 ### Estructura Boss Rush
 - **Menú principal:** Jugar, Controles y Salir; se puede usar con mouse o teclado.
 - **5 arenas consecutivas:** Arena 1 (El Demonio, 250 HP) → Arena 2 (El Centinela, 220 HP) → Arena 3 (El Guardián, 450 HP) → Arena 4 (El Caballero Carmesí, 320 HP) → Arena 5 (El Dragón, 600 HP).
-- **Una sola vida:** al morir (o con R) la partida se reinicia desde la Arena 1 y se pierde la build. Esc abandona la partida y vuelve al menú.
+- **Una sola vida:** al morir (o con R) la partida se reinicia desde la Arena 1 y se pierde la build. Esc abre el menú de pausa (continuar, reiniciar, volumen y volver al menú).
 - **Progresión entre arenas:** la vida, los atributos y las habilidades se conservan al pasar de arena.
 - **Victoria:** al derrotar al último jefe se muestra el resumen, el mensaje de victoria y se vuelve al menú principal.
 
@@ -303,8 +313,8 @@ Se abre antes del primer jefe (con **2 puntos iniciales**, que solo alcanzan par
 | Combo de 3 golpes | 3 | Clics seguidos (menos de 0.55 s entre uno y otro) encadenan 3 golpes; el tercero hace ×1.8 de daño y empuja al jefe |
 | Onda de espada | 3 | El golpe cargado lanza además una onda de corte a distancia (×1.5 del daño base) |
 | Dash doble | 3 | El dash tiene 2 cargas; cada una se recupera tras la espera del dash |
-| Vampirismo | 3 | Cada golpe que acierta cura 2 HP |
-| Segundo aliento | 4 | Una vez por partida, al caer a 0 HP se revive con el 30 % de la vida y 1.5 s de invulnerabilidad |
+| Vampirismo | 3 | Cada golpe que acierta cura 3 HP |
+| Segundo aliento | 5 | Una vez por partida, al caer a 0 HP se revive con el 30 % de la vida y 1.5 s de invulnerabilidad |
 | Salto doble | 3 | Un segundo salto en el aire (se recupera al tocar el suelo) |
 | Coraza | 3 | El siguiente golpe recibido hace la mitad de daño (mínimo 1); se recarga cada 12 s |
 | Contragolpe | 3 | Tras un parry exitoso, el siguiente golpe en 3 s hace ×2 de daño |
@@ -405,7 +415,7 @@ Los jefes pueden quedar aturdidos por un parry exitoso contra un golpe cuerpo a 
 - **`Scripts/Run/CombatStats.cs`**: mide tiempo, golpes recibidos, precisión y parries del combate actual.
 - **`Scripts/Run/PerformanceReport.cs`**: calcula el puntaje, la nota (S/A/B/C) y los puntos de mejora de un combate.
 - **`Scripts/Run/PlayerRunStats.cs`**: aplica al jugador su build al entrar a cada arena y al comprar mejoras.
-- **`Scripts/Run/BossArenaManager.cs`**: controla cada arena (tienda inicial, medición del combate, resumen, curación, tienda, puerta y victoria) y la tecla Esc.
+- **`Scripts/Run/BossArenaManager.cs`**: controla cada arena (tienda inicial, medición del combate, resumen, curación, tienda, puerta y victoria) y la medición del combate.
 - **`Scripts/Run/ExitDoor.cs`**: puerta que lleva a la siguiente arena conservando la vida del jugador.
 - **`Scripts/UI/RunPanels.cs`**: pantallas de resumen del combate y de tienda de mejoras (pausan el juego mientras están abiertas).
 - **`Scripts/UI/UiKit.cs`**: utilidades para construir interfaz por código.

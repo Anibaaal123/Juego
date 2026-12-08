@@ -218,6 +218,7 @@ public class CentinelaBoss : MonoBehaviour, IStunnable
 
     private IEnumerator LowShotRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Ground);
         state = State.Attacking;
         PlayAnim(AnimBreath);
         yield return Telegraph(lowShotTelegraph);
@@ -245,6 +246,7 @@ public class CentinelaBoss : MonoBehaviour, IStunnable
 
     private IEnumerator RushRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Rush);
         state = State.Attacking;
         PlayAnim(AnimBurnStart);
         yield return Telegraph(rushTelegraph);
@@ -289,6 +291,7 @@ public class CentinelaBoss : MonoBehaviour, IStunnable
 
     private IEnumerator StrikeRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Melee);
         state = State.Attacking;
         nextStrikeTime = Time.time + strikeCooldown;
         Face(player.position.x - transform.position.x);
@@ -383,6 +386,7 @@ public class CentinelaBoss : MonoBehaviour, IStunnable
 
     private IEnumerator FireballRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Ranged);
         state = State.Attacking;
         PlayAnim(AnimBreath);
         yield return Telegraph(fireballTelegraph);
@@ -396,6 +400,7 @@ public class CentinelaBoss : MonoBehaviour, IStunnable
 
     private IEnumerator VolleyRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Ranged);
         state = State.Attacking;
         // Telegrafía más larga y visible: brilla antes de abrir la boca
         yield return Telegraph(volleyTelegraph - fireballTelegraph);
@@ -411,6 +416,7 @@ public class CentinelaBoss : MonoBehaviour, IStunnable
 
     private IEnumerator PillarRoutine()
     {
+        WarningSounds.Play(this, WarningKind.Heavy);
         state = State.Attacking;
         nextPillarTime = Time.time + pillarCooldown;
 

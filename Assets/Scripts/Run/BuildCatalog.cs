@@ -22,7 +22,7 @@ public static class BuildCatalog
     public const float ChargeReductionPerLevel = 0.08f;
 
     // Valores de las habilidades
-    public const int VampirismHeal = 2;
+    public const int VampirismHeal = 3;
     public const float SecondWindHealthFraction = 0.30f;
     public const float ArmorCooldown = 12f;
     public const float ArmorReduction = 0.5f;
@@ -110,8 +110,9 @@ public static class BuildCatalog
     {
         switch (skill)
         {
-            case SkillType.Parry:
             case SkillType.SegundoAliento:
+                return 5;
+            case SkillType.Parry:
             case SkillType.Furia:
                 return 4;
             default:

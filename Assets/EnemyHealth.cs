@@ -49,6 +49,7 @@ public class EnemyHealth : MonoBehaviour
 
     private void Awake()
     {
+        maxHealth = Mathf.Max(1, Mathf.RoundToInt(maxHealth * GameSettings.BossHealthMultiplier));   // dificultad
         currentHealth = maxHealth;
         spriteRenderer = GetComponent<SpriteRenderer>();
 

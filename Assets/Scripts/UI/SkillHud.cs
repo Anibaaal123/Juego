@@ -51,6 +51,9 @@ public class SkillHud : MonoBehaviour
                            .Where(RunState.Has).Select(BuildCatalog.SkillName).ToArray();
         if (passive.Length > 0) sb.AppendLine(string.Join("  ·  ", passive));
 
+        string[] relics = RelicCatalog.All.Where(RunState.HasRelic).Select(RelicCatalog.Name).ToArray();
+        if (relics.Length > 0) sb.AppendLine("RELIQUIAS: " + string.Join("  ·  ", relics));
+
         text.text = sb.ToString().TrimEnd();
     }
 }

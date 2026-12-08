@@ -25,6 +25,14 @@ public class PlayerRunStats : MonoBehaviour
         // La defensa (cubrirse y parry) vive en un componente propio; se agrega solo para no tener que tocar las escenas
         if (GetComponent<PlayerGuard>() == null) gameObject.AddComponent<PlayerGuard>();
 
+        // Segundo personaje: cambia las animaciones del jugador por las de la Heroína
+        if (GameSettings.Character == 1)
+        {
+            var animator = GetComponent<Animator>();
+            var heroine = Resources.Load<RuntimeAnimatorController>("HeroineAnimator");
+            if (animator != null && heroine != null) animator.runtimeAnimatorController = heroine;
+        }
+
         // Valores base de la escena, antes de cualquier mejora
         if (attack != null)
         {
@@ -50,19 +58,39 @@ public class PlayerRunStats : MonoBehaviour
         SkillHud.Create(gameObject);
     }
 
-    private int MaxHealth() => baseMaxHealth + BuildCatalog.HealthPerLevel * RunState.StatLevel(StatType.Vida);
+    private int MaxHealth()
+    {
+        int max = baseMaxHealth + BuildCatalog.HealthPerLevel * RunState.StatLevel(StatType.Vida) + CharacterCatalog.Health(GameSettings.Character);
+        if (RunState.HasRelic(RelicType.CorazonDePiedra)) max += RelicCatalog.HeartHealth;
+        return Mathf.Max(20, max);
+    }
+
+    /// <summary>Sube la vida máxima si una reliquia la aumentó (y cura esa diferencia).</summary>
+    public void RefreshHealthCap()
+    {
+        if (health == null) return;
+        int max = MaxHealth();
+        int diff = max - health.MaxHealth;
+        if (diff != 0) health.SetHealth(max, health.CurrentHealth + Mathf.Max(0, diff));
+    }
 
     /// <summary>Recalcula daño, espera del dash y tiempo de carga a partir de los niveles de atributos.</summary>
     public void ApplyStats()
     {
         if (attack != null)
         {
-            attack.AttackDamage = Mathf.RoundToInt(baseDamage * (1f + BuildCatalog.DamagePerLevel * RunState.StatLevel(StatType.Dano)));
+            float damage = baseDamage * (1f + BuildCatalog.DamagePerLevel * RunState.StatLevel(StatType.Dano));
+            damage *= CharacterCatalog.Damage(GameSettings.Character);
+            if (RunState.HasRelic(RelicType.FiloArdiente)) damage *= RelicCatalog.BladeDamage;
+            if (RunState.HasRelic(RelicType.PactoDeSangre)) damage *= RelicCatalog.PactDamage;
+            attack.AttackDamage = Mathf.Max(1, Mathf.RoundToInt(damage));
             attack.ChargeTime = baseChargeTime - BuildCatalog.ChargeReductionPerLevel * RunState.StatLevel(StatType.Carga);
         }
 
         if (movement != null)
         {
+            movement.BaseSpeedMultiplier = CharacterCatalog.Speed(GameSettings.Character) *
+                                           (RunState.HasRelic(RelicType.BotasDeViento) ? RelicCatalog.BootsSpeed : 1f);
             float reduction = BuildCatalog.DashReductionPerLevel * RunState.StatLevel(StatType.Dash);
             movement.DashCooldown = baseDashCooldown * Mathf.Max(0.2f, 1f - reduction);
         }

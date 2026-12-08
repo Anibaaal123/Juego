@@ -43,6 +43,9 @@ public class PlayerMovement : MonoBehaviour
     private float horizontalInput;
     private bool isGrounded;
     private bool airJumpUsed;
+
+    /// <summary>Multiplicador permanente de velocidad (personaje y reliquias).</summary>
+    public float BaseSpeedMultiplier { get; set; } = 1f;
     private bool isDashing = false;
 
     // Cargas del dash: 1 (2 con la habilidad "Dash doble"). Cada carga se recupera tras 'dashCooldown' segundos.
@@ -156,7 +159,7 @@ public class PlayerMovement : MonoBehaviour
 
         float attackMultiplier = playerAttack != null ? playerAttack.MoveSpeedMultiplier : 1f;
         float guardMultiplier = guard != null ? guard.MoveSpeedMultiplier : 1f;
-        rb.linearVelocity = new Vector2(horizontalInput * moveSpeed * speedMultiplier * attackMultiplier * guardMultiplier, rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(horizontalInput * moveSpeed * BaseSpeedMultiplier * speedMultiplier * attackMultiplier * guardMultiplier, rb.linearVelocity.y);
     }
 
     /// <summary>

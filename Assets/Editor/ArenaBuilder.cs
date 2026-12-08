@@ -63,6 +63,7 @@ public static partial class ArenaBuilder
 
         ConfigureArena3Sprites();
         ConfigureArena45Sprites();
+        CharacterBuilder.Build();
 
         BuildFireballPrefab(LoadSprites(BeastDir + "/Fireball"));
 
