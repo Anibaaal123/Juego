@@ -123,33 +123,16 @@ public static partial class ArenaBuilder
     }
 
     /// <summary>
-    /// Reemplaza EnemyAttack (prototipo) por DemonBoss conservando los valores ajustados en la escena.
-    /// Si ya tiene DemonBoss, solo actualiza referencias y límites.
+    /// Agrega DemonBoss al jefe si no lo tiene y actualiza referencias y límites.
     /// </summary>
     private static void SetupDemonBoss(GameObject boss)
     {
         var demon = boss.GetComponent<DemonBoss>();
-        var old = boss.GetComponent<EnemyAttack>();
 
         if (demon == null)
         {
             demon = boss.AddComponent<DemonBoss>();
-            if (old != null)
-            {
-                var from = new SerializedObject(old);
-                var to = new SerializedObject(demon);
-                foreach (string field in new[] { "flightSpeed", "stoppingDistance", "preferredHeightOffset", "floatFrequency",
-                                                 "floatAmplitude", "attackDamage", "attackPoint", "fireAreaSize", "playerLayer",
-                                                 "fireStartDelay", "flameDuration", "recoveryDelay", "animator", "spriteRenderer",
-                                                 "rb", "audioSource", "attackSound", "contactDamage", "contactDamageCooldown" })
-                {
-                    SerializedProperty src = from.FindProperty(field);
-                    if (src != null) to.CopyFromSerializedProperty(src);
-                }
-                to.ApplyModifiedPropertiesWithoutUndo();
-            }
         }
-        if (old != null) Object.DestroyImmediate(old, true);
 
         float arenaMin = GetColliderEdge("Wall_Left", right: true, fallback: -32f);
         float arenaMax = GetColliderEdge("Wall_Right", left: true, fallback: 32f);
@@ -206,7 +189,6 @@ public static partial class ArenaBuilder
             var oldHealth = oldBoss.GetComponent<EnemyHealth>();
             if (oldHealth != null) deathSound = new SerializedObject(oldHealth).FindProperty("bossDeathSound").objectReferenceValue as AudioClip;
             MonoBehaviour oldAttack = oldBoss.GetComponent<DemonBoss>();
-            if (oldAttack == null) oldAttack = oldBoss.GetComponent<EnemyAttack>();
             if (oldAttack != null) fireSound = new SerializedObject(oldAttack).FindProperty("attackSound").objectReferenceValue as AudioClip;
         }
 

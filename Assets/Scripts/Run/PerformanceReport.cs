@@ -34,16 +34,14 @@ public readonly struct PerformanceReport
     public float Total => TimeScore + HitsScore + AccuracyScore;
     public int Points => PointsFor(Grade);
 
-    public Rank Grade
+    public Rank Grade => RankFor(Total);
+
+    public static Rank RankFor(float total)
     {
-        get
-        {
-            float total = Total;
-            if (total >= RankSThreshold) return Rank.S;
-            if (total >= RankAThreshold) return Rank.A;
-            if (total >= RankBThreshold) return Rank.B;
-            return Rank.C;
-        }
+        if (total >= RankSThreshold) return Rank.S;
+        if (total >= RankAThreshold) return Rank.A;
+        if (total >= RankBThreshold) return Rank.B;
+        return Rank.C;
     }
 
     private PerformanceReport(float seconds, int hits, int swings, int landed, int parries, float healthFraction,

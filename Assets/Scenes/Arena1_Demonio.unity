@@ -4633,7 +4633,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 44
     m_Alignment: 1
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -6295,7 +6295,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1857162022}
-  - component: {fileID: 1857162021}
   m_Layer: 0
   m_Name: ScoreManager
   m_TagString: Untagged
@@ -6303,19 +6302,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1857162021
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1857162020}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca7ae6141d70f0c4f8c66caab02a0188, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
-  totalScore: 0
 --- !u!4 &1857162022
 Transform:
   m_ObjectHideFlags: 0

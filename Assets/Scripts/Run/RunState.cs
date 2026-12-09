@@ -1,3 +1,4 @@
+using UnityEngine;
 using System.Collections.Generic;
 
 /// <summary>
@@ -27,6 +28,23 @@ public static class RunState
 
     /// <summary>Jefes vencidos en esta partida.</summary>
     public static int BossesDefeated { get; set; }
+
+    /// <summary>Puntaje acumulado de toda la partida: 1000 por jefe más 10 por cada punto de la nota (0–100).</summary>
+    public static int Score { get; private set; }
+    public static float GradeSum { get; private set; }
+
+    public static void AddBossScore(float gradeTotal)
+    {
+        Score += 1000 + Mathf.RoundToInt(gradeTotal * 10f);
+        GradeSum += gradeTotal;
+    }
+
+    /// <summary>Rango final según el promedio de notas de todos los jefes.</summary>
+    public static Rank FinalRank()
+    {
+        float avg = BossesDefeated > 0 ? GradeSum / BossesDefeated : 0f;
+        return PerformanceReport.RankFor(avg);
+    }
 
     private static readonly HashSet<RelicType> relics = new HashSet<RelicType>();
 
@@ -74,5 +92,7 @@ public static class RunState
         SecondWindUsed = false;
         StartShopDone = false;
         BossesDefeated = 0;
+        Score = 0;
+        GradeSum = 0f;
     }
 }

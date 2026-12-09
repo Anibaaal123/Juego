@@ -99,13 +99,14 @@ public class BossArenaManager : MonoBehaviour
 
         yield return RunPanels.ShowSummary(report, bossName, isLastArena);
         RunState.BossesDefeated++;
+        RunState.AddBossScore(report.Total);
         if (newRecord) GameFeel.FloatingText(playerObj != null ? playerObj.transform.position + new Vector3(0f, 3.4f, 0f) : Vector3.zero,
                                              "¡NUEVO RÉCORD!", new Color(1f, 0.85f, 0.3f), 1.8f);
 
         if (isLastArena)
         {
             SaveData.RegisterVictory();
-            ShowMessage("¡VICTORIA!\nDerrotaste a todos los jefes");
+            ShowMessage($"¡VICTORIA!\nPuntaje final: {RunState.Score}   Rango {RunState.FinalRank()}");
             yield return new WaitForSeconds(finalVictoryDelay);
             RunState.Reset();
             SceneManager.LoadScene(GameScenes.MainMenu);

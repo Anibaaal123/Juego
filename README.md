@@ -162,7 +162,6 @@ Empiezas la partida con 2 puntos (solo alcanzan para atributos). Después de cad
 | Cubrirse | Mantener clic derecho |
 | Parry | Clic derecho justo antes de un golpe |
 | Reiniciar partida | R |
-| Saltar de arena (solo pruebas) | F1 a F5 |
 | Pausa (continuar, reiniciar, volumen, volver al menú) | Esc |
 
 ![Menú principal de Colossus](Docs/menu.png)
@@ -254,7 +253,7 @@ Descarga el `.zip` de la [última release](https://github.com/Anibaaal123/Juego/
 - **Diseño y programación:** Anibal San Martin — INACAP, sede San Pedro de la Paz.
 - **Arte:** *Legacy Collection* de Ansimuz (personajes, jefes, fondos y tileset de cementerio), recompuesto en las plataformas y el suelo de las arenas.
 - **Efectos de sonido:** *Impact Sounds* de Kenney y otros packs de efectos libres.
-- **Música:** «Final Epic Battle» (autor y licencia por confirmar antes de cualquier publicación).
+- **Música:** «Final Epic Battle» (pista incluida en el paquete de audio usado; uso académico, no comercial).
 
 ---
 
@@ -378,8 +377,8 @@ Los jefes pueden quedar aturdidos por un parry exitoso contra un golpe cuerpo a 
 ## 2. Requerimientos fuera de alcance (por ahora)
 
 - **Arena 3 con bordes peligrosos que se reducen:** el GDD pedía bordes eléctricos y un espacio que se achicara con el tiempo; se probó con fuego en los bordes y se quitó para que el duelo fuera limpio.
-- **Estamina, endlag y ventanas exactas de i-frames del GDD:** el jugador aún usa valores del prototipo (10 de daño, 3 s de espera del dash).
-- **Puntaje global del GDD** (+1000 por jefe, rangos S/A/B/C sobre el total de la partida): hoy la nota se calcula por jefe y sirve para repartir puntos de mejora. `ScoreManager` sigue en la escena sin usarse.
+- **Estamina, endlag y ventanas exactas de i-frames del GDD:** no se implementaron; el jugador usa valores del prototipo (10 de daño, 3 s de espera del dash). Se priorizó la variedad de jefes, habilidades, reliquias y dificultad sobre afinar el dash.
+- **Puntaje global:** implementado de forma simple. Cada jefe suma 1000 + 10 × su nota (0–100) y la pantalla final muestra el puntaje total y un rango S/A/B/C según el promedio de notas (`RunState.Score` y `RunState.FinalRank`). No hay ranking en línea ni tabla de puntajes global.
 - **Pausa manual, pantalla final con estadísticas de toda la partida y guardado de récords (`SaveData.json`).**
 
 ---
@@ -411,7 +410,6 @@ Los jefes pueden quedar aturdidos por un parry exitoso contra un golpe cuerpo a 
 ### Boss Rush: puntos, tienda y build
 - **`Scripts/Run/BuildCatalog.cs`**: catálogo de atributos y habilidades con sus costos, valores y textos.
 - **`Scripts/Run/RunState.cs`**: estado de la partida entre escenas (puntos, niveles de atributos, habilidades, vida arrastrada).
-- **`Scripts/Run/DebugArenaJump.cs`**: atajo de pruebas: F1 a F5 saltan a la Arena 1 a 5 (de la 2 en adelante con una build de ejemplo). Se borra antes de publicar.
 - **`Scripts/Run/CombatStats.cs`**: mide tiempo, golpes recibidos, precisión y parries del combate actual.
 - **`Scripts/Run/PerformanceReport.cs`**: calcula el puntaje, la nota (S/A/B/C) y los puntos de mejora de un combate.
 - **`Scripts/Run/PlayerRunStats.cs`**: aplica al jugador su build al entrar a cada arena y al comprar mejoras.
@@ -435,8 +433,5 @@ Los jefes pueden quedar aturdidos por un parry exitoso contra un golpe cuerpo a 
 - **`Editor/ArenaBuilder.Arena3.cs`**: construye la Arena 3 (arena abierta entre columnas, sombra y El Guardián) y el encuadre compartido de las arenas 3 a 5.
 - **`Editor/ArenaBuilder.Arena45.cs`**: construye las arenas 4 y 5 (El Caballero y El Dragón), sus animaciones y el prefab de la daga.
 - **`Editor/MenuBuilder.cs`**: menú *Colossus → Construir Menú Principal* que genera la escena del menú.
-
-### Heredados del prototipo (sin uso en las escenas actuales)
-- **`EnemyAttack.cs`** (reemplazado por `DemonBoss`), **`Collectible.cs`** (monedas, reemplazadas por la tienda de puntos), **`DamageZone.cs`** y **`ScoreManager.cs`** (en escena, pendiente de conectar).
 
 </details>

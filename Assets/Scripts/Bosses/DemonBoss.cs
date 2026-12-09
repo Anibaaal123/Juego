@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Jefe 1 — El Demonio (volador). Reemplaza a EnemyAttack.
+/// Jefe 1 — El Demonio (volador).
 /// Entre ataques persigue al jugador por el aire. Cada 'timeBetweenAttacks' elige un ataque al azar
 /// (sin repetir el anterior), según la distancia:
 ///   1. Aliento de fuego: solo si está cerca. Telegrafía y quema un área frente a él.
